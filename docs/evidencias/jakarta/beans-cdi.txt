@@ -1,0 +1,11 @@
+src/main/java/modelo/jbs/EdicionArticulo.java:8:@Named("oEdicion")
+src/main/java/modelo/jbs/EdicionArticulo.java:9:@SessionScoped
+src/main/java/modelo/jbs/EdicionArticulo.java:13:    @Inject
+src/main/java/modelo/jbs/LoginJB.java:17:@Named("oLogin")
+src/main/java/modelo/jbs/LoginJB.java:18:@RequestScoped
+src/main/java/modelo/jbs/LoginJB.java:29:    @Inject
+src/main/java/modelo/jbs/Identificado.java:9:@Named("oIdentificado")
+src/main/java/modelo/jbs/Identificado.java:10:@SessionScoped
+src/main/java/modelo/jbs/ConsultaArticulos.java:7:@Named("oConsArticulos")
+src/main/java/modelo/jbs/ConsultaArticulos.java:8:@RequestScoped
+src/main/java/modelo/filtro/FiltroAcceso.java:26:    @Inject

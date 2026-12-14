@@ -1,0 +1,38 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------------< [0;36mmx.edu.proyectofinal:proyecto-final[0;1m >-----------------[m
+[[1;34mINFO[m] [1mBuilding SOFT W-LEARN 0.3.0-SNAPSHOT[m
+[[1;34mINFO[m] [1m--------------------------------[ war ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-dependency-plugin:2.8:tree[m [1m(default-cli)[m @ [36mproyecto-final[0;1m ---[m
+[[1;34mINFO[m] mx.edu.proyectofinal:proyecto-final:war:0.3.0-SNAPSHOT
+[[1;34mINFO[m] +- jakarta.platform:jakarta.jakartaee-web-api:jar:10.0.0:provided
+[[1;34mINFO[m] |  +- jakarta.servlet:jakarta.servlet-api:jar:6.0.0:provided
+[[1;34mINFO[m] |  +- jakarta.servlet.jsp:jakarta.servlet.jsp-api:jar:3.1.0:provided
+[[1;34mINFO[m] |  +- jakarta.el:jakarta.el-api:jar:5.0.1:provided
+[[1;34mINFO[m] |  +- jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:jar:3.0.0:provided
+[[1;34mINFO[m] |  +- jakarta.faces:jakarta.faces-api:jar:4.0.1:provided
+[[1;34mINFO[m] |  +- jakarta.ws.rs:jakarta.ws.rs-api:jar:3.1.0:provided
+[[1;34mINFO[m] |  +- jakarta.websocket:jakarta.websocket-api:jar:2.1.0:provided
+[[1;34mINFO[m] |  +- jakarta.websocket:jakarta.websocket-client-api:jar:2.1.0:provided
+[[1;34mINFO[m] |  +- jakarta.json:jakarta.json-api:jar:2.1.0:provided
+[[1;34mINFO[m] |  +- jakarta.json.bind:jakarta.json.bind-api:jar:3.0.0:provided
+[[1;34mINFO[m] |  +- jakarta.annotation:jakarta.annotation-api:jar:2.1.1:provided
+[[1;34mINFO[m] |  +- jakarta.ejb:jakarta.ejb-api:jar:4.0.1:provided
+[[1;34mINFO[m] |  +- jakarta.transaction:jakarta.transaction-api:jar:2.0.1:provided
+[[1;34mINFO[m] |  +- jakarta.persistence:jakarta.persistence-api:jar:3.1.0:provided
+[[1;34mINFO[m] |  +- jakarta.validation:jakarta.validation-api:jar:3.0.2:provided
+[[1;34mINFO[m] |  +- jakarta.interceptor:jakarta.interceptor-api:jar:2.1.0:provided
+[[1;34mINFO[m] |  +- jakarta.enterprise:jakarta.enterprise.cdi-api:jar:4.0.1:provided
+[[1;34mINFO[m] |  +- jakarta.enterprise:jakarta.enterprise.lang-model:jar:4.0.1:provided
+[[1;34mINFO[m] |  +- jakarta.inject:jakarta.inject-api:jar:2.0.1:provided
+[[1;34mINFO[m] |  +- jakarta.authentication:jakarta.authentication-api:jar:3.0.0:provided
+[[1;34mINFO[m] |  \- jakarta.security.enterprise:jakarta.security.enterprise-api:jar:3.0.0:provided
+[[1;34mINFO[m] \- org.postgresql:postgresql:jar:42.7.15:runtime
+[[1;34mINFO[m]    \- org.checkerframework:checker-qual:jar:3.55.1:runtime
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  3.592 s
+[[1;34mINFO[m] Finished at: 2026-12-14T02:14:56-06:00
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
