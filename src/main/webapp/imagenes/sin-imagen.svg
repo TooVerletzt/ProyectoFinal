@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="0 0 200 160">
+  <title>Sin imagen disponible</title>
+  <rect x="1" y="1" width="198" height="158" rx="8" fill="#e6e6e6" stroke="#b7b7b7"/>
+  <g fill="none" stroke="#606a70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="71" y="36" width="58" height="44" rx="4"/>
+    <circle cx="88" cy="50" r="4"/>
+    <path d="m72 72 14-12 10 8 15-12 17 13"/>
+  </g>
+  <text x="100" y="112" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#424242">Sin imagen disponible</text>
+</svg>

@@ -7,6 +7,7 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
+import java.time.LocalDate;
 import java.util.Vector;
 
 /**
@@ -163,6 +164,8 @@ public final class AccesoDatos {
                     vrsettmp.addElement(Double.valueOf(rset.getDouble(i)));
                     break;
                 case Types.DATE:
+                    vrsettmp.addElement(rset.getObject(i, LocalDate.class));
+                    break;
                 case Types.TIME:
                 case Types.TIMESTAMP:
                     vrsettmp.addElement((rset.getTimestamp(i)==null?null:new Date(rset.getTimestamp(i).getTime())));

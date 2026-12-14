@@ -56,7 +56,8 @@ public class EdicionArticulo implements Serializable {
         this.oArticulo = oArticulo;
     }
     public Articulo getArticulo() {
-        if(oArticulo.getClave() == null || oArticulo.getClave().equals("")) {
+        if (claveArticulo != null && !claveArticulo.isEmpty()
+                && (oArticulo.getClave() == null || oArticulo.getClave().isEmpty())) {
             try {
                 oArticulo.setClave(claveArticulo);
                 oArticulo.buscar();
@@ -76,7 +77,11 @@ public class EdicionArticulo implements Serializable {
         return sRet;
     }
     public String getOpe() { return sOpe; }
-    public void setOpe(String sOpe) { this.sOpe = sOpe; }
+    public void setOpe(String sOpe) {
+        this.sOpe = sOpe;
+        this.claveArticulo = "";
+        this.oArticulo = new Articulo();
+    }
     public String getClaveArticulo(){ return claveArticulo; }
     public void setClaveArticulo(String pclave) { this.claveArticulo=pclave; }
 }
