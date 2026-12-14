@@ -1,6 +1,6 @@
 # Inventario técnico
 
-**Referencia:** proyecto original de 2012, archivo `Proyecto.rar`; rama `legacy/2012`, commit `57c54ec` según el historial local compartido. Inspección estática; sin ejecución del sistema.
+**Referencia:** proyecto original de 2012, archivo `Proyecto.rar`; rama `legacy/2012`, commit `57c54ec` según el historial local compartido. Inspección inicial y actualización con ejecución heredada del 14/12/2026.
 
 ## 1. Componentes y dependencias
 
@@ -10,13 +10,13 @@
 | Java EE 6 Web | `j2ee.platform=1.6-web` | Jakarta EE 10 Web Profile |
 | Ant / NetBeans | `build.xml`, `nbproject/project.properties` | Maven, WAR |
 | Tomcat | Referencias `catalina.jar`, `servlet-api.jar` en propiedades | GlassFish 7.1.1 |
-| JSF 2.0 | `libs.jsf20.classpath`; `jsf-api.jar`, `jsf-impl.jar` | Faces 4.0 del servidor |
+| JSF Mojarra 2.1.1 FCS | Log de arranque del WAR (20110408); `libs.jsf20.classpath` es la etiqueta del IDE | Faces 4.0 del servidor |
 | JSTL 1.1 | `libs.jstl11.classpath`; `jstl.jar`, `standard.jar` | Jakarta Tags 3.0 del servidor |
 | PostgreSQL JDBC 9.1-901 JDBC4 | Nombre del JAR original | pgJDBC 42.7.x, fijar versión al implementar |
 | Servlet 3.0 | `web/WEB-INF/web.xml` | Servlet 6.0 |
 | PostgreSQL, versión original no identificada | `script/creacion.sql`, `script/llenado.sql` | PostgreSQL 16 propuesto |
 
-Las etiquetas JSF y JSTL se deducen de la configuración; no se ha verificado la versión exacta de cada implementación dentro de sus JAR. Los cinco JAR aparecen en `proyectoUII/build/web/WEB-INF/lib/` del RAR, no en la estructura fuente importada.
+La versión de Mojarra se confirmó en el log de Tomcat. La etiqueta JSTL se deduce de la configuración; su versión exacta no se acredita mediante este log. Los cinco JAR aparecen en `proyectoUII/build/web/WEB-INF/lib/` del RAR, no en la estructura fuente importada.
 
 ## 2. Arquitectura y alcance
 
