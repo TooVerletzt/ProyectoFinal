@@ -1,0 +1,25 @@
+SOFT W-LEARN / ProyectoFinal
+Rama 004-glassfish
+Commit 80d52c322eac1f7d08256bfaaed5df1817caf902
+Árbol de trabajo inicial limpio según git status --short.
+Zona horaria de la ejecución America/Mexico_City
+Comprobación previa 2026-12-14 02:41 CST
+Inicio de pruebas 2026-12-14 02:44:40 CST
+Fin de comprobaciones 2026-12-14 02:50:09 CST
+
+Ubuntu 24.04.4 LTS (Noble Numbat)
+Java de GlassFish OpenJDK 17.0.16, Amazon Corretto 17.0.16.8.1
+Java verificado mediante el ejecutable del proceso en ejecución y java -version.
+Maven 3.8.7, verificado mediante mvn -version con Amazon Corretto 17.
+GlassFish Eclipse GlassFish 7.1.1 mediante asadmin version.
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) mediante SHOW server_version.
+Playwright 1.65.1, Chrome 146.0.7680.153 en modo headless.
+Viewport de 1920 × 1080, escala de dispositivo 1 y capturas de página completa.
+Contextos de navegador independientes para roles y verificaciones de sesión.
+
+Aplicación http://localhost:8082/ProyectoFinal/
+Administración http://localhost:4848/
+Dominio proyectofinal.
+Contenedor proyectofinal-db, puerto publicado 127.0.0.1:5433.
+pg_isready confirmó que el servidor aceptaba conexiones.
+Se utilizaron las instalaciones de navegador y Playwright ya disponibles.

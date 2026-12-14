@@ -1,0 +1,13 @@
+Extracto de server.log del dominio proyectofinal, entre 2026-12-14 02:44:40 CST y 2026-12-14 02:45:53 CST.
+
+Excepción repetida en 51 entradas de nivel SEVERE durante el intervalo de la ejecución principal
+java.lang.Exception: Articulo.buscar: error de programación, falta indicar clave
+    at modelo.Articulo.buscar(Articulo.java:109)
+    at modelo.jbs.EdicionArticulo.getArticulo(EdicionArticulo.java:62)
+
+Trazas de la modificación del artículo temporal
+A: Sun Nov 29 18:00:00 CST 2026
+D: Mon Nov 30 18:00:00 CST 2026
+
+Las trazas de edición corresponden al ajuste realizado en Articulo.modificar.
+La fecha incorrecta del alta se verificó comparando el valor enviado y la fila en PostgreSQL.
