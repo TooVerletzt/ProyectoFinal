@@ -7,9 +7,9 @@ import jakarta.enterprise.context.RequestScoped;
 @Named("oConsArticulos")
 @RequestScoped
 public class ConsultaArticulos implements Serializable{
-    
+
     private Articulo[] arrArticulo = null;
-    
+
     public Articulo[] getLista() {
         Articulo oArticulo = new Articulo();
 

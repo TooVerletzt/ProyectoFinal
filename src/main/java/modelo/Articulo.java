@@ -18,7 +18,7 @@ public class Articulo implements java.io.Serializable {
     private String descripcion;
     private String imagen;
     private int bajaLogica = 0;
-    
+
     AccesoDatos oAD = null;
 
     public String getClave() { return this.clave; }
@@ -45,18 +45,18 @@ public class Articulo implements java.io.Serializable {
     public void setImagen(String imagen) { this.imagen = imagen; }
     public int getBajaLogica() { return this.bajaLogica; }
     public void setBajaLogica(int bajaLogica) { this.bajaLogica = bajaLogica; }
-    
+
     public Articulo[] buscarTodos()throws Exception{
         Articulo arrRet[] = null, oArt=null;
         Vector<Object> rst = null;
         Vector<Articulo> vJug = null;
         String sQuery = "";
         int i=0, nTam = 0;
-    
+
         sQuery = "select clave, nombre, marca, fechaSalida, tipo, precio, existencia," +
                 " requisitosHW, requisitosSW, descripcion, imagen, bajalogica" +
                 " from  articulo where bajalogica=0;";
-        
+
         if (oAD == null) {
             oAD = new AccesoDatos();
             oAD.conectar();
@@ -74,7 +74,7 @@ public class Articulo implements java.io.Serializable {
             for (i = 0; i < rst.size(); i++) {
                 oArt = new Articulo();
                 Vector<Object> vRowTemp = (Vector)rst.elementAt(i);
-                
+
                 oArt.setClave(((String)vRowTemp.elementAt(0)));
                 oArt.setNombre(((String)vRowTemp.elementAt(1)));
                 oArt.setMarca(((String)vRowTemp.elementAt(2)));
@@ -91,20 +91,20 @@ public class Articulo implements java.io.Serializable {
             }
             nTam = vJug.size();
             arrRet = new Articulo[nTam];
-            
+
             for (i=0; i<nTam; i++){
                 arrRet[i] = vJug.elementAt(i);
             }
         }
-	
+
         return arrRet;
     }
-    
+
     public boolean buscar() throws Exception {
         boolean bRet = false;
         Vector<Object> rst = null;
         String sQuery = "";
-        
+
         if (this.clave == null || this.clave.equals("")) {
             throw new Exception("Articulo.buscar: error de programación, falta indicar clave");
 	}
@@ -112,7 +112,7 @@ public class Articulo implements java.io.Serializable {
             sQuery = "select clave, nombre, marca, fechaSalida, tipo, precio, existencia, requisitosHW, requisitosSW, descripcion, imagen, bajalogica" +
                     " from  articulo" +
                     " where clave='" + this.clave + "' and bajalogica = 0;";
-            
+
             if (oAD == null) {
                 oAD = new AccesoDatos();
                 oAD.conectar();
@@ -144,12 +144,12 @@ public class Articulo implements java.io.Serializable {
 	}
         return bRet;
     }
-    
+
     public int insertar() throws Exception{
         int nRet = 0;
         String sQuery = "";
         SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd");
-        
+
         if(this.imagen == null || this.imagen.equals(""))
             this.imagen = this.clave;
 
@@ -193,7 +193,7 @@ public class Articulo implements java.io.Serializable {
 	}
         return nRet;
     }
-    
+
     public int modificar() throws Exception{
         int nRet = 0;
         String sQuery = "";
@@ -219,7 +219,7 @@ public class Articulo implements java.io.Serializable {
             gc.set(java.util.Calendar.DAY_OF_MONTH, gc.get(java.util.Calendar.DAY_OF_MONTH)+1);
             this.fechaSalida = gc.getTime();
             System.out.println("D: " + this.fechaSalida);
-            
+
             sQuery = "update articulo" +
                     " set nombre = '" + this.nombre + "', marca = '" + this.marca +
                     "', fechasalida = '" + fmt.format(this.fechaSalida) + "', tipo = '" + this.tipo +
@@ -227,7 +227,7 @@ public class Articulo implements java.io.Serializable {
                     "', requisitosHW = '" + this.requisitosHW + "', requisitosSW = '" + this.requisitosSW +
                     "', descripcion = '" + this.descripcion + "', imagen = '" + this.imagen +
                     "', bajaLogica = " + this.bajaLogica + " where clave='"+this.clave + "';";
-            
+
             /*Si oAD es nulo, tiene que crearlo y conectarlo, de otro modo
               supone que ya viene conectado*/
             if (oAD == null){
@@ -245,8 +245,8 @@ public class Articulo implements java.io.Serializable {
 	}
         return nRet;
     }
-    
-    
+
+
     /**
      * Elimina un usuario del repositorio
      * Regresa el número de registros afectados (modificados)
@@ -280,17 +280,17 @@ public class Articulo implements java.io.Serializable {
 	}
         return nRet;
     }
-    
+
     public boolean isDisponible() {
         return (this.fechaSalida.before(new java.util.GregorianCalendar().getTime()) && this.existencia > 0);
     }
     public boolean isPublicado() {
         return this.fechaSalida.before(new java.util.GregorianCalendar().getTime());
     }
-    
+
     private String msg = "Apartar";
     private String idChck;
-    
+
     public String getMsg() {
         if(isDisponible())
             msg = "Agregar al carrito";

@@ -6,19 +6,19 @@ public class Usuario implements java.io.Serializable {
     private static final long serialVersionUID = 1L;
     protected String clave;
     protected String psswd;
-    
+
     AccesoDatos oAD = null;
-    
+
     public void setClave(String clave) { this.clave = clave; }
     public String getClave() { return this.clave; }
     public void setPsswd(String psswd) { this.psswd = psswd; }
     public String getPsswd() { return this.psswd; }
-    
+
     public boolean buscarCvePwd()throws Exception {
         boolean bRet = false;
         Vector<Object> rst = null;
         String sQuery = "";
-        
+
         if (this.clave == null || this.clave.equals("") ||
             this.psswd == null || this.psswd.equals("")) {
             throw new Exception("Usuario.buscar: error de programación, falta indicar clave o contraseña");
@@ -29,7 +29,7 @@ public class Usuario implements java.io.Serializable {
                     " where clave = '" + this.clave +
                     "' and psswd = '" + psswd +
                     "' and tipo=0";
-            
+
             /*Si oAD es nulo, tiene que crearlo y conectarlo, de otro modo
               supone que ya viene conectado*/
             if (oAD == null){
@@ -51,11 +51,11 @@ public class Usuario implements java.io.Serializable {
 	}
         return bRet;
     }
-    
+
     public int insertar() throws Exception {
         int nRet = 0;
         String sQuery = "";
-        
+
         if (this.clave == null || this.clave.equals("") ||
             this.psswd == null || this.psswd.equals("")) {
             throw new Exception("Usuario.insertar: error de programación, faltan datos");

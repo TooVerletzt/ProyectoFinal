@@ -10,9 +10,9 @@ public class Cliente extends Usuario {
     private String telefonoF;
     private String telefonoC;
     private String correoE;
-    
+
     AccesoDatos oAD = null;
-    
+
     public String getNombreUsuario() { return this.nombreUsuario; }
     public void setNombreUsuario(String nombreUsuario) { this.nombreUsuario = nombreUsuario; }
     public String getApellidoP() { return this.apellidoP; }
@@ -25,12 +25,12 @@ public class Cliente extends Usuario {
     public void setTelefonoC(String telefonoC) { this.telefonoC = telefonoC; }
     public String getCorreoE() { return this.correoE; }
     public void setCorreoE(String correoE) { this.correoE = correoE; }
-    
+
     public boolean buscarCvePwd()throws Exception {
         boolean bRet = false;
         Vector<Object> rst = null;
         String sQuery = "";
-        
+
         if (this.clave == null || this.clave.equals("") ||
             this.psswd == null || this.psswd.equals("")) {
             throw new Exception("Cliente.buscar: error de programación, falta indicar clave o contraseña");
@@ -69,11 +69,11 @@ public class Cliente extends Usuario {
 	}
         return bRet;
     }
-    
+
     public int insertar() throws Exception {
         int nRet = 0;
         String sQuery = "";
-        
+
         if (this.clave == null || this.clave.equals("") ||
             this.psswd == null || this.psswd.equals("")) {
             throw new Exception("Cliente.insertar: error de programación, faltan datos");

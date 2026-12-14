@@ -20,12 +20,12 @@ public class ValidarUsuarioNombre implements Validator {
         Pattern p = Pattern.compile("[a-zA-Z0-9]{3,20}");
         Matcher m = p.matcher(sNombre);
         error = m.matches();
-        
+
         if (!error) {
             msj.setDetail("Formato de nombre incorrecto y sólo se permiten números y letras");
             msj.setSummary("nombre incorrecto");
             msj.setSeverity(FacesMessage.SEVERITY_ERROR);
             throw new ValidatorException(msj);
-        }		
+        }
     }
 }

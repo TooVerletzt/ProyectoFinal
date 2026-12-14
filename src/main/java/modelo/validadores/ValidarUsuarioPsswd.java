@@ -20,12 +20,12 @@ public class ValidarUsuarioPsswd implements Validator {
         Pattern p = Pattern.compile("[a-zA-Z0-9]{6,12}");
         Matcher m = p.matcher(sNombre);
         error = m.matches();
-        
+
         if (!error) {
             msj.setDetail("Formato de contraseña incorrecto y sólo se permiten números y letras");
             msj.setSummary("contraseña incorrecta");
             msj.setSeverity(FacesMessage.SEVERITY_ERROR);
             throw new ValidatorException(msj);
-        }		
+        }
     }
 }

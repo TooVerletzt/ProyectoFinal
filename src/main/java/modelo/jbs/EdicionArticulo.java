@@ -11,11 +11,11 @@ public class EdicionArticulo implements Serializable {
     private String claveArticulo = "";
     //private String sDescOpe = "";
     private Articulo oArticulo = new Articulo();
-    
+
     public String almacena() {
         String sRet = "consultarCatalogo";
         int nAfec = 0;
-        
+
         try {
             if (this.sOpe.equals("insertar"))
                 nAfec = this.oArticulo.insertar();
@@ -34,7 +34,7 @@ public class EdicionArticulo implements Serializable {
         }
         return sRet;
     }
-    
+
     public void setArticulo(Articulo oArticulo) {
         this.oArticulo = oArticulo;
     }
@@ -49,7 +49,7 @@ public class EdicionArticulo implements Serializable {
         }
         return oArticulo;
     }
-    
+
     public String getDescOpe() {
     String sRet="Agregar";
         if (this.sOpe.equals("eliminar"))

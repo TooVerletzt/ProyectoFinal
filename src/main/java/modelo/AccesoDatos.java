@@ -21,7 +21,7 @@ public final class AccesoDatos {
     private static String sUsr = null; // Usuario
     private static String sPwd = null;  // Contraseña
     private java.sql.Connection oConexion;  // La conexión
-    
+
    public AccesoDatos() throws Exception {
         sUrl = "jdbc:postgresql://localhost/tiendasw";
         sUsr = "usrtiendasw";
@@ -32,8 +32,8 @@ public final class AccesoDatos {
      * Realiza la conexión a la base de datos.
      */
     public void conectar() throws Exception {
-		
-        try 
+
+        try
 		{
             Class.forName ("org.postgresql.Driver").newInstance();
             oConexion = DriverManager.getConnection(sUrl, sUsr, sPwd);
@@ -46,7 +46,7 @@ public final class AccesoDatos {
      * Realiza la desconexión a la base de datos.
      */
     public void desconectar() throws Exception {
-		
+
         oConexion.close();
     }
 
@@ -58,12 +58,12 @@ public final class AccesoDatos {
         oConexion.close();
         oConexion = null;
     }
-        
+
     /**
      * Realiza una consulta a la base de datos y retorna un vector de resultados.
      */
     public synchronized Vector ejecutarConsulta(String psQuery) throws Exception {
-        
+
         Statement stmt = null;
         ResultSet rset = null;
         Vector vrset = null;
@@ -78,44 +78,44 @@ public final class AccesoDatos {
         } finally {
         	if(rset != null){
 	            rset.close();
-	            stmt.close(); 
+	            stmt.close();
 	         }
             rset = null;
             stmt = null;
         }
         return vrset;
     }
-         
+
     /**
      * Realiza una petición de modificación de datos, retornando
      * un int con el número de registros afectados.
      */
-    public synchronized int ejecutarComando(String psStatement) 
+    public synchronized int ejecutarComando(String psStatement)
             throws Exception {
- 		
+
         int ret = 0;
         Vector vTransaction = new Vector();
-        
+
         vTransaction.addElement(psStatement);
         ret = ejecutarComando(vTransaction);
- 
-        return ret;     
+
+        return ret;
     }
-        
+
     /**
      * Realiza una serie de peticiones de modificación de datos, retornando
      * un int con el número de registros afectados.
      * Estas peticiones son ejecutadas todas en una transacción.
      */
-    public synchronized int ejecutarComando(Vector pvStatement) 
+    public synchronized int ejecutarComando(Vector pvStatement)
             throws Exception {
 
         int ret = 0, i=0;
         Statement stmt = null;
         String temp = "";
-        
+
         try {
-            oConexion.setAutoCommit(false); 
+            oConexion.setAutoCommit(false);
             stmt = oConexion.createStatement();
             for (i=0; i < pvStatement.size(); i++) {
                 temp = (String)pvStatement.elementAt(i);
@@ -129,24 +129,24 @@ public final class AccesoDatos {
             stmt.close();
             stmt = null;
         }
- 
+
         return ret;
     }
-        
+
     /**
      * Recorre un result set y entrega el vector resultante.
      */
-    private synchronized Vector convierteAVector( ResultSet rset, 
+    private synchronized Vector convierteAVector( ResultSet rset,
                                               ResultSetMetaData rsmd,
-                                              int nNumCols ) 
+                                              int nNumCols )
             throws Exception {
         Vector vrset = new Vector();
         Vector vrsettmp = null;
         int i=0;
-        
+
         while (rset.next()) {
             vrsettmp = new Vector();
-            for (i = 1; i <= nNumCols; i++) {   
+            for (i = 1; i <= nNumCols; i++) {
 
                 switch (rsmd.getColumnType(i)) {
                 case Types.REAL:
@@ -161,7 +161,7 @@ public final class AccesoDatos {
                     vrsettmp.addElement(Long.valueOf(rset.getLong(i)));
                     break;
                 case Types.SMALLINT:
-                    vrsettmp.addElement(Integer.valueOf(rset.getInt(i)));             
+                    vrsettmp.addElement(Integer.valueOf(rset.getInt(i)));
                     break;
                 case Types.BIGINT:
                 case Types.NUMERIC:
@@ -177,13 +177,13 @@ public final class AccesoDatos {
                default:
                     String str = "" + rset.getString(i);
                     vrsettmp.addElement(str);
-                } //switch  
+                } //switch
             }  //for
             vrset.addElement(vrsettmp);
         } //while
         return vrset;
     }
-        
+
     /**
      * Imprime en forma adecuada este objeto.
      * @return String los datos del objeto.
@@ -198,7 +198,7 @@ public final class AccesoDatos {
         s.append("    oConexion = " + oConexion + "\n");
         return s.toString();
     }
-    
+
     /**
      * Si la cadena contiene comillas en la base de datos, convierte a código.
      * @return String cadena sin las comillas internas.
