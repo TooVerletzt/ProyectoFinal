@@ -1,0 +1,110 @@
+Consultas ejecutadas con psql -X y ON_ERROR_STOP dentro de transacciones BEGIN READ ONLY y ROLLBACK.
+Contenedor proyectofinal-db, base tiendasw, puerto publicado 5433.
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1). Zona de la sesión de verificación Etc/UTC. Tipo de articulo.fechasalida date.
+Consulta por clave mediante SELECT COALESCE(json_agg(a ORDER BY clave), '[]'::json) FROM articulo a WHERE clave IN (…).
+
+Fotografía inicial y lectura final de los cuatro productos originales
+SHA-256 de todas las columnas en JSON con orden estable. Se compararon las 12 columnas de cada fila.
+clave | nombre | fecha de salida | bajalogica | SHA-256 inicial | SHA-256 final
+SW00001 | Office 2010 | 2015-03-15 | 0 | 6451ad60a8e9ef5a21fea173f1f00f99f0e5a97a8a7be34359c4d00cbcac8561 | 6451ad60a8e9ef5a21fea173f1f00f99f0e5a97a8a7be34359c4d00cbcac8561
+SW00002 | Windows 7 Ultimate 32 & 64 bits | 2008-03-15 | 0 | 9afd192f24c264de1dd13e5364945180ef144a7d12fb2d127c23f573d22d80c8 | 9afd192f24c264de1dd13e5364945180ef144a7d12fb2d127c23f573d22d80c8
+SW00003 | AutoCAD | 1012-03-24 | 0 | 8156b334a0cbd3e9d3f8dc1e2a326f6cc470d0873f93c2e4e97c3b1dd05c9892 | 8156b334a0cbd3e9d3f8dc1e2a326f6cc470d0873f93c2e4e97c3b1dd05c9892
+SW00004 | Rosetta Stone | 2010-07-21 | 0 | 4f08b7a4d4b9fbb197b1e7759b10a6caf1d9372d3ad493bf0c59fd12842366ae | 4f08b7a4d4b9fbb197b1e7759b10a6caf1d9372d3ad493bf0c59fd12842366ae
+
+Claves temporales y valores al final
+clave | finalidad | fecha de salida | bajalogica
+SW00005 | primera ejecución, conservada | 2026-11-30 | 1
+QAB2601 | reproducción antes del cambio | 2026-11-30 | 1
+SW00006 | alta, edición, límites y baja de la regresión | 2026-12-15 | 1
+QAP2601 | nueva comprobación de las reglas de publicación | 2026-12-14 | 1
+QAINV01 | alta rechazada por fecha inválida | fila inexistente | no aplica
+
+Comparación de los valores ingresados al reproducir el alta
+QAB2601 ingresado 2026-12-01 y guardado 2026-11-30.
+SW00006 ingresado 2026-12-01 y guardado 2026-12-01. La primera edición no cambió la fecha.
+
+Datos temporales enviados al formulario
+{"clave": "QAB2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-01", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}
+{"clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-01", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}
+{"clave": "QAP2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-15", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}
+
+Reproducción anterior
+Disponibilidad de QAB2601
+[]
+Reproducción del alta en la interfaz
+[{"bajalogica": 0, "clave": "QAB2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-11-30", "imagen": "QAB2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Temporal antes de la baja de reproducción
+[{"bajalogica": 0, "clave": "QAB2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-11-30", "imagen": "QAB2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Temporal después de la baja de reproducción
+[{"bajalogica": 1, "clave": "QAB2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-11-30", "imagen": "QAB2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+
+Regresión
+Temporales de las dos reproducciones anteriores
+[{"bajalogica": 1, "clave": "QAB2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-11-30", "imagen": "QAB2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}, {"bajalogica": 1, "clave": "SW00005", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-11-30", "imagen": "SW00005", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Disponibilidad de SW00006
+[]
+Después del envío del alta por la interfaz
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-01", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Antes de abrir la modificación
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-01", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después del envío de la modificación por la interfaz
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-01", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de guardar fecha 2026-11-30
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-11-30", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de guardar fecha 2026-12-01
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-01", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de guardar fecha 2026-12-31
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-31", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de guardar fecha 2027-01-01
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2027-01-01", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de guardar fecha 2024-02-29
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2024-02-29", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Antes de editar con fecha inválida 2026-02-29
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2024-02-29", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de editar con fecha inválida 2026-02-29
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2024-02-29", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Antes de editar con fecha inválida 2026-04-31
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2024-02-29", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de editar con fecha inválida 2026-04-31
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2024-02-29", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Antes de editar con fecha inválida 2026/12/01
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2024-02-29", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de editar con fecha inválida 2026/12/01
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2024-02-29", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Antes de editar con fecha inválida 0000-01-01
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2024-02-29", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de editar con fecha inválida 0000-01-01
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2024-02-29", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Disponibilidad para un alta inválida de QAINV01
+[]
+Después del alta con fecha inválida
+[]
+Después de guardar fecha 2026-12-15
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-15", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Antes de abrir la baja lógica
+[{"bajalogica": 0, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-15", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de confirmar la baja lógica por la interfaz
+[{"bajalogica": 1, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-15", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Estado previo a la comprobación de limpieza de SW00006
+[{"bajalogica": 1, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-15", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Estado previo a la comprobación de limpieza de QAINV01
+[]
+Estado final del artículo temporal
+[{"bajalogica": 1, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-15", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Temporales anteriores al cierre
+[{"bajalogica": 1, "clave": "QAB2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-11-30", "imagen": "QAB2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}, {"bajalogica": 1, "clave": "SW00005", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-11-30", "imagen": "SW00005", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+
+Repetición de publicación
+Clave de repetición disponible QAP2601
+[]
+Alta fecha futura
+[{"bajalogica": 0, "clave": "QAP2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-15", "imagen": "QAP2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Después de guardar fecha 2026-12-14
+[{"bajalogica": 0, "clave": "QAP2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-14", "imagen": "QAP2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Antes de dar de baja el temporal de repetición
+[{"bajalogica": 0, "clave": "QAP2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-14", "imagen": "QAP2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+Baja final del temporal de repetición
+[{"bajalogica": 1, "clave": "QAP2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-14", "imagen": "QAP2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]
+
+Lectura final de filas temporales
+[{"bajalogica": 1, "clave": "QAB2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-11-30", "imagen": "QAB2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}, {"bajalogica": 1, "clave": "QAP2601", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-14", "imagen": "QAP2601", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}, {"bajalogica": 1, "clave": "SW00005", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-11-30", "imagen": "SW00005", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}, {"bajalogica": 1, "clave": "SW00006", "descripcion": "Artículo temporal para pruebas de migración.", "existencia": 10, "fechasalida": "2026-12-15", "imagen": "SW00006", "marca": "SOFT W-LEARN", "nombre": "Software de prueba QA editado", "precio": 500, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Software"}]

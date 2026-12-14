@@ -1,8 +1,4 @@
-/* BD: tiendasw
-   usr bd: usrtiendasw
-   pwd bd: usrtiendasw
-CREATE DATABASE tiendasw ENCODING = 'LATIN1';
-*/
+-- Esquema de la base de datos tiendasw.
 
 CREATE TABLE articulo (
 	clave varchar(7) NOT NULL,
@@ -60,7 +56,8 @@ ALTER TABLE direccion ADD CONSTRAINT FKdireccion370582 FOREIGN KEY (ventaarticul
 
 
 /*Usuario y Permisos*/
-CREATE USER usrtiendasw WITH PASSWORD 'usrtiendasw';
+\getenv app_password SOFTW_DB_PASSWORD
+CREATE USER usrtiendasw WITH PASSWORD :'app_password';
 
 GRANT select, insert, delete, update ON articulo TO usrtiendasw;
 GRANT select, insert, delete, update ON cliente TO usrtiendasw;

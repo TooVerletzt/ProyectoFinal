@@ -1,7 +1,6 @@
 package modelo;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.Vector;
 
 public class Articulo implements java.io.Serializable {
@@ -9,7 +8,7 @@ public class Articulo implements java.io.Serializable {
     private String clave;
     private String nombre;
     private String marca;
-    private Date fechaSalida;
+    private LocalDate fechaSalida;
     private String tipo;
     private float precio;
     private int existencia;
@@ -27,8 +26,8 @@ public class Articulo implements java.io.Serializable {
     public void setNombre(String nombre) { this.nombre = nombre; }
     public String getMarca() { return this.marca; }
     public void setMarca(String marca) { this.marca = marca; }
-    public Date getFechaSalida() { return this.fechaSalida; }
-    public void setFechaSalida(Date fechaSalida) { this.fechaSalida = fechaSalida; }
+    public LocalDate getFechaSalida() { return this.fechaSalida; }
+    public void setFechaSalida(LocalDate fechaSalida) { this.fechaSalida = fechaSalida; }
     public String getTipo() { return this.tipo; }
     public void setTipo(String tipo) { this.tipo = tipo; }
     public float getPrecio() { return this.precio; }
@@ -78,7 +77,7 @@ public class Articulo implements java.io.Serializable {
                 oArt.setClave(((String)vRowTemp.elementAt(0)));
                 oArt.setNombre(((String)vRowTemp.elementAt(1)));
                 oArt.setMarca(((String)vRowTemp.elementAt(2)));
-                oArt.setFechaSalida(((Date)vRowTemp.elementAt(3)));
+                oArt.setFechaSalida((LocalDate) vRowTemp.elementAt(3));
                 oArt.setTipo(((String)vRowTemp.elementAt(4)));
                 oArt.setPrecio(((Float)vRowTemp.elementAt(5)).floatValue());
                 oArt.setExistencia(((Long)vRowTemp.elementAt(6)).intValue());
@@ -130,7 +129,7 @@ public class Articulo implements java.io.Serializable {
                 clave = ((String)vRowTemp.elementAt(0));
                 nombre = ((String)vRowTemp.elementAt(1));
                 marca = ((String)vRowTemp.elementAt(2));
-                fechaSalida = ((Date)vRowTemp.elementAt(3));
+                fechaSalida = (LocalDate) vRowTemp.elementAt(3);
                 tipo = ((String)vRowTemp.elementAt(4));
                 precio = ((Float)vRowTemp.elementAt(5)).floatValue();
                 existencia = ((Long)vRowTemp.elementAt(6)).intValue();
@@ -148,7 +147,6 @@ public class Articulo implements java.io.Serializable {
     public int insertar() throws Exception{
         int nRet = 0;
         String sQuery = "";
-        SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd");
 
         if(this.imagen == null || this.imagen.equals(""))
             this.imagen = this.clave;
@@ -156,7 +154,7 @@ public class Articulo implements java.io.Serializable {
         if (this.clave == null || this.clave.equals("") ||
                 this.nombre == null || this.clave.equals("") ||
                 this.marca == null || this.marca.equals("") ||
-                this.fechaSalida == null || this.fechaSalida.equals("") ||
+                this.fechaSalida == null ||
                 this.tipo == null || this.tipo.equals("") ||
                 this.precio == 0 ||
                 this.requisitosHW == null || this.requisitosHW.equals("") ||
@@ -169,7 +167,7 @@ public class Articulo implements java.io.Serializable {
             sQuery = "insert into articulo(clave, nombre, marca, fechasalida, tipo, precio, existencia, requisitosHW, requisitosSW, descripcion, imagen, bajaLogica)"
                     + " values (" +
                     "'" + this.clave + "', '" + this.nombre +
-                    "', '" + this.marca + "', '" + fmt.format(this.fechaSalida) +
+                    "', '" + this.marca + "', DATE '" + this.fechaSalida +
                     "', '" + this.tipo + "', " + this.precio +
                     ", " + this.existencia + ", '" + this.requisitosHW +
                     "', '" + this.requisitosSW + "', '" + this.descripcion +
@@ -197,7 +195,6 @@ public class Articulo implements java.io.Serializable {
     public int modificar() throws Exception{
         int nRet = 0;
         String sQuery = "";
-        SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd");
 
         if (this.clave == null || this.clave.equals("") ||
                 this.nombre == null || this.nombre.equals("") ||
@@ -213,16 +210,9 @@ public class Articulo implements java.io.Serializable {
                 (this.bajaLogica < 0 && this.bajaLogica > 1)) {
             throw new Exception("Articulo.insertar: error de programación, faltan datos");
         } else {
-            System.out.println("A: " + this.fechaSalida);
-            java.util.GregorianCalendar gc = new java.util.GregorianCalendar();
-            gc.setTime((java.util.Date)this.fechaSalida);
-            gc.set(java.util.Calendar.DAY_OF_MONTH, gc.get(java.util.Calendar.DAY_OF_MONTH)+1);
-            this.fechaSalida = gc.getTime();
-            System.out.println("D: " + this.fechaSalida);
-
             sQuery = "update articulo" +
                     " set nombre = '" + this.nombre + "', marca = '" + this.marca +
-                    "', fechasalida = '" + fmt.format(this.fechaSalida) + "', tipo = '" + this.tipo +
+                    "', fechasalida = DATE '" + this.fechaSalida + "', tipo = '" + this.tipo +
                     "', precio = '" + this.precio + "', existencia = '" + this.existencia +
                     "', requisitosHW = '" + this.requisitosHW + "', requisitosSW = '" + this.requisitosSW +
                     "', descripcion = '" + this.descripcion + "', imagen = '" + this.imagen +
@@ -282,10 +272,10 @@ public class Articulo implements java.io.Serializable {
     }
 
     public boolean isDisponible() {
-        return (this.fechaSalida.before(new java.util.GregorianCalendar().getTime()) && this.existencia > 0);
+        return isPublicado() && this.existencia > 0;
     }
     public boolean isPublicado() {
-        return this.fechaSalida.before(new java.util.GregorianCalendar().getTime());
+        return this.fechaSalida != null && !this.fechaSalida.isAfter(LocalDate.now());
     }
 
     private String msg = "Apartar";
