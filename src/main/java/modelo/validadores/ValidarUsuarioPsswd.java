@@ -2,12 +2,12 @@ package modelo.validadores;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import javax.faces.application.FacesMessage;
-import javax.faces.component.UIComponent;
-import javax.faces.context.FacesContext;
-import javax.faces.validator.FacesValidator;
-import javax.faces.validator.Validator;
-import javax.faces.validator.ValidatorException;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.validator.FacesValidator;
+import jakarta.faces.validator.Validator;
+import jakarta.faces.validator.ValidatorException;
 
 @FacesValidator("modelo.ValidarUsuarioPsswd")
 public class ValidarUsuarioPsswd implements Validator {
@@ -20,12 +20,12 @@ public class ValidarUsuarioPsswd implements Validator {
         Pattern p = Pattern.compile("[a-zA-Z0-9]{6,12}");
         Matcher m = p.matcher(sNombre);
         error = m.matches();
-        
+
         if (!error) {
             msj.setDetail("Formato de contraseña incorrecto y sólo se permiten números y letras");
             msj.setSummary("contraseña incorrecta");
             msj.setSeverity(FacesMessage.SEVERITY_ERROR);
             throw new ValidatorException(msj);
-        }		
+        }
     }
 }

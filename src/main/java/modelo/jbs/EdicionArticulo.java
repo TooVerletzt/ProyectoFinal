@@ -1,21 +1,38 @@
 package modelo.jbs;
 import modelo.Articulo;
 import java.io.Serializable;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.SessionScoped;
+import jakarta.inject.Named;
+import jakarta.inject.Inject;
+import jakarta.enterprise.context.SessionScoped;
 
-@ManagedBean(name="oEdicion")
+@Named("oEdicion")
 @SessionScoped
 public class EdicionArticulo implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    @Inject
+    private Identificado oIdentificado;
+
     private String sOpe = "";
     private String claveArticulo = "";
     //private String sDescOpe = "";
     private Articulo oArticulo = new Articulo();
-    
+
     public String almacena() {
+
+        if (!oIdentificado.isAdministrador()) {
+            return "index?faces-redirect=true";
+        }
+
+        if (!"insertar".equals(sOpe)
+                && !"modificar".equals(sOpe)
+                && !"eliminar".equals(sOpe)) {
+            return "consultarCatalogo?faces-redirect=true";
+        }
+
         String sRet = "consultarCatalogo";
         int nAfec = 0;
-        
+
         try {
             if (this.sOpe.equals("insertar"))
                 nAfec = this.oArticulo.insertar();
@@ -34,7 +51,7 @@ public class EdicionArticulo implements Serializable {
         }
         return sRet;
     }
-    
+
     public void setArticulo(Articulo oArticulo) {
         this.oArticulo = oArticulo;
     }
@@ -49,7 +66,7 @@ public class EdicionArticulo implements Serializable {
         }
         return oArticulo;
     }
-    
+
     public String getDescOpe() {
     String sRet="Agregar";
         if (this.sOpe.equals("eliminar"))
