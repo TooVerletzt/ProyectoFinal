@@ -1,0 +1,14 @@
+]633;E;echo "=== JAVA ===";46fa3a7d-42fb-44c2-ac6f-c0e0d3449185]633;C=== JAVA ===
+openjdk version "17.0.16" 2025-07-15 LTS
+OpenJDK Runtime Environment Corretto-17.0.16.8.1 (build 17.0.16+8-LTS)
+OpenJDK 64-Bit Server VM Corretto-17.0.16.8.1 (build 17.0.16+8-LTS, mixed mode, sharing)
+=== JAVAC ===
+javac 17.0.16
+=== MAVEN ===
+[1mApache Maven 3.8.7[m
+Maven home: /usr/share/maven
+Java version: 17.0.16, vendor: Amazon.com Inc., runtime: /home/abrahamcastro/.sdkman/candidates/java/17.0.16-amzn
+Default locale: es_ES, platform encoding: UTF-8
+OS name: "linux", version: "7.0.0-44-generic", arch: "amd64", family: "unix"
+=== BYTECODE ===
+  major version: 61
