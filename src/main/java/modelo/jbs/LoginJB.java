@@ -1,66 +1,113 @@
 package modelo.jbs;
 
-import modelo.Usuario;
 import java.io.Serializable;
-import jakarta.inject.Named;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
-import jakarta.servlet.http.HttpSession;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import jakarta.servlet.http.HttpServletRequest;
+
+import modelo.Usuario;
 import modelo.Cliente;
 
 @Named("oLogin")
 @RequestScoped
 public class LoginJB implements Serializable {
+
     private static final long serialVersionUID = 1L;
+
+    private static final Logger LOGGER =
+            Logger.getLogger(LoginJB.class.getName());
+
     private String cve;
     private String pwd;
 
-    public String getCve(){return cve;}
-    public void setCve(String value){cve = value;}
-    public String getPwd(){return pwd;}
-    public void setPwd(String value){pwd = value;}
+    @Inject
+    private Identificado oIdentificado;
+
+    public String getCve() {
+        return cve;
+    }
+
+    public void setCve(String value) {
+        cve = value;
+    }
+
+    public String getPwd() {
+        return pwd;
+    }
+
+    public void setPwd(String value) {
+        pwd = value;
+    }
 
     public String login() {
-        FacesContext facesContext = FacesContext.getCurrentInstance();
-        Usuario oUsu = new Cliente();
-        String sRet = "index";
-        Identificado oIdentificado;
 
-        oUsu.setClave(cve);
-        oUsu.setPsswd(pwd);
+        FacesContext context = FacesContext.getCurrentInstance();
+
         try {
-            if(oUsu.buscarCvePwd()) {
-                oIdentificado = new Identificado();
-                oIdentificado.setUsuario(oUsu);
-                HttpSession session = (HttpSession)facesContext.getExternalContext().getSession(false);
-                session.setAttribute("oIdentificado", oIdentificado);
-            } else {
-                oUsu = new Usuario();
-                oUsu.setClave(cve);
-                oUsu.setPsswd(pwd);
-                if (oUsu.buscarCvePwd()){
-                    oIdentificado = new Identificado();
-                    oIdentificado.setUsuario(oUsu);
-                    HttpSession session = (HttpSession)facesContext.getExternalContext().getSession(false);
-                    session.setAttribute("oIdentificado", oIdentificado);
-                } else {
-                    sRet = "failure";
+            Usuario usuario = new Cliente();
+
+            usuario.setClave(cve);
+            usuario.setPsswd(pwd);
+
+            if (!usuario.buscarCvePwd()) {
+                usuario = new Usuario();
+
+                usuario.setClave(cve);
+                usuario.setPsswd(pwd);
+
+                if (!usuario.buscarCvePwd()) {
+                    context.addMessage(null, new FacesMessage(
+                            FacesMessage.SEVERITY_ERROR,
+                            "Usuario o contraseña incorrectos",
+                            null));
+
+                    return null;
                 }
             }
-        } catch(Exception e) {
-            sRet = "error";
-            e.printStackTrace();
+
+            HttpServletRequest request =
+                    (HttpServletRequest) context
+                            .getExternalContext()
+                            .getRequest();
+
+            request.getSession(true);
+            request.changeSessionId();
+
+            usuario.setPsswd(null);
+            oIdentificado.setUsuario(usuario);
+
+            return "index?faces-redirect=true";
+
+        } catch (Exception e) {
+
+            LOGGER.log(Level.SEVERE,
+                    "Error durante la autenticacion: {0}",
+                    e.getClass().getSimpleName());
+
+            context.addMessage(null, new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "No fue posible iniciar sesión",
+                    null));
+
+            return null;
+
+        } finally {
+            pwd = null;
         }
-        return sRet;
     }
-    public String logout(){
-        FacesContext facesContext = FacesContext.getCurrentInstance();
-        HttpSession session =
-        (HttpSession)facesContext.getExternalContext().
-        getSession(false);
-        if (session != null){
-            session.invalidate();
-        }
-        return "index";
+
+    public String logout() {
+
+        FacesContext context = FacesContext.getCurrentInstance();
+
+        context.getExternalContext().invalidateSession();
+
+        return "index?faces-redirect=true";
     }
 }
