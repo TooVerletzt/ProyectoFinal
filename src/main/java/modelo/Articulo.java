@@ -4,7 +4,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Vector;
 
-public class Articulo {
+public class Articulo implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
     private String clave;
     private String nombre;
     private String marca;

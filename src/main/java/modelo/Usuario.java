@@ -2,7 +2,8 @@ package modelo;
 
 import java.util.Vector;
 
-public class Usuario {
+public class Usuario implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
     protected String clave;
     protected String psswd;
     

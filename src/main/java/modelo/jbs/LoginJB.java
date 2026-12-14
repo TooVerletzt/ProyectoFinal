@@ -2,13 +2,13 @@ package modelo.jbs;
 
 import modelo.Usuario;
 import java.io.Serializable;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.RequestScoped;
-import javax.faces.context.FacesContext;
-import javax.servlet.http.HttpSession;
+import jakarta.inject.Named;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.context.FacesContext;
+import jakarta.servlet.http.HttpSession;
 import modelo.Cliente;
 
-@ManagedBean(name="oLogin")
+@Named("oLogin")
 @RequestScoped
 public class LoginJB implements Serializable {
     private static final long serialVersionUID = 1L;

@@ -3,6 +3,7 @@ package modelo;
 import java.util.Vector;
 
 public class Cliente extends Usuario {
+    private static final long serialVersionUID = 1L;
     private String nombreUsuario;
     private String apellidoP;
     private String apellidoM;
