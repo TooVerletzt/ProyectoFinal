@@ -107,8 +107,8 @@ public class Articulo implements java.io.Serializable {
 
         if (this.clave == null || this.clave.equals("")) {
             throw new Exception("Articulo.buscar: error de programación, falta indicar clave");
-	}
-	else {
+    }
+    else {
             sQuery = "select clave, nombre, marca, fechaSalida, tipo, precio, existencia, requisitosHW, requisitosSW, descripcion, imagen, bajalogica" +
                     " from  articulo" +
                     " where clave='" + this.clave + "' and bajalogica = 0;";
@@ -141,7 +141,7 @@ public class Articulo implements java.io.Serializable {
                 bajaLogica = ((Integer)vRowTemp.elementAt(11)).shortValue();
                 bRet = true;
             }
-	}
+    }
         return bRet;
     }
 
@@ -165,7 +165,7 @@ public class Articulo implements java.io.Serializable {
                 this.imagen == null || this.imagen.equals("") ||
                 (this.bajaLogica < 0 || this.bajaLogica > 1)) {
             throw new Exception("Articulo.insertar: error de programación, faltan datos");
-	} else {
+    } else {
             sQuery = "insert into articulo(clave, nombre, marca, fechasalida, tipo, precio, existencia, requisitosHW, requisitosSW, descripcion, imagen, bajaLogica)"
                     + " values (" +
                     "'" + this.clave + "', '" + this.nombre +
@@ -179,18 +179,18 @@ public class Articulo implements java.io.Serializable {
               supone que ya viene conectado*/
             if (oAD == null){
                 oAD = new AccesoDatos();
-		oAD.conectar();
-		nRet = oAD.ejecutarComando(sQuery);
-		oAD.desconectar();
+        oAD.conectar();
+        nRet = oAD.ejecutarComando(sQuery);
+        oAD.desconectar();
                 oAD = null;
             } else {
-		oAD = new AccesoDatos();
-		oAD.conectar();
-		nRet = oAD.ejecutarComando(sQuery);
-		oAD.desconectar();
+        oAD = new AccesoDatos();
+        oAD.conectar();
+        nRet = oAD.ejecutarComando(sQuery);
+        oAD.desconectar();
                 oAD = null;
             }
-	}
+    }
         return nRet;
     }
 
@@ -232,17 +232,17 @@ public class Articulo implements java.io.Serializable {
               supone que ya viene conectado*/
             if (oAD == null){
                 oAD = new AccesoDatos();
-		oAD.conectar();
-		nRet = oAD.ejecutarComando(sQuery);
-		oAD.desconectar();
+        oAD.conectar();
+        nRet = oAD.ejecutarComando(sQuery);
+        oAD.desconectar();
                 oAD = null;
             }
             else{
                 oAD.conectar();
-		nRet = oAD.ejecutarComando(sQuery);
+        nRet = oAD.ejecutarComando(sQuery);
                 oAD.desconectar();
             }
-	}
+    }
         return nRet;
     }
 
@@ -257,8 +257,8 @@ public class Articulo implements java.io.Serializable {
 
         if (this.clave == null || this.clave.equals("")) {
             throw new Exception("Articulo.eliminar: error de programación, faltan datos");
-	}
-	else {
+    }
+    else {
             sQuery = "update articulo " +
                     "set bajaLogica = 1 where clave='"+this.clave + "';";
 
@@ -266,18 +266,18 @@ public class Articulo implements java.io.Serializable {
               supone que ya viene conectado*/
             if (oAD == null){
                 oAD = new AccesoDatos();
-		oAD.conectar();
-		nRet = oAD.ejecutarComando(sQuery);
-		oAD.desconectar();
+        oAD.conectar();
+        nRet = oAD.ejecutarComando(sQuery);
+        oAD.desconectar();
                 oAD = null;
             }
             else {
                 oAD.conectar();
-		nRet = oAD.ejecutarComando(sQuery);
+        nRet = oAD.ejecutarComando(sQuery);
                 oAD.desconectar();
                 oAD = null;
             }
-	}
+    }
         return nRet;
     }
 

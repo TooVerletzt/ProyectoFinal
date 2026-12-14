@@ -34,8 +34,8 @@ public class Cliente extends Usuario {
         if (this.clave == null || this.clave.equals("") ||
             this.psswd == null || this.psswd.equals("")) {
             throw new Exception("Cliente.buscar: error de programación, falta indicar clave o contraseña");
-	}
-	else {
+    }
+    else {
             sQuery = "select clave, psswd, nombreUsuario, apellidoP, apellidoM, telefonoF, telefonoC, correoE" +
                     " from cliente natural join usuario" +
                     " where clave='" + this.clave +
@@ -46,17 +46,17 @@ public class Cliente extends Usuario {
               supone que ya viene conectado*/
             if (oAD == null){
                 oAD = new AccesoDatos();
-		oAD.conectar();
-		rst = oAD.ejecutarConsulta(sQuery);
-		oAD.desconectar();
+        oAD.conectar();
+        rst = oAD.ejecutarConsulta(sQuery);
+        oAD.desconectar();
                 oAD = null;
             }
             else{
-		rst = oAD.ejecutarConsulta(sQuery);
+        rst = oAD.ejecutarConsulta(sQuery);
             }
             if (rst != null && rst.size() == 1) {
                 Vector<Object> vRowTemp = (Vector)rst.elementAt(0);
-		this.clave = (String) vRowTemp.elementAt(0);
+        this.clave = (String) vRowTemp.elementAt(0);
                 this.psswd = (String) vRowTemp.elementAt(1);
                 this.nombreUsuario = (String) vRowTemp.elementAt(2);
                 this.apellidoP = (String) vRowTemp.elementAt(3);
@@ -66,7 +66,7 @@ public class Cliente extends Usuario {
                 this.correoE = (String) vRowTemp.elementAt(7);
                 bRet = true;
             }
-	}
+    }
         return bRet;
     }
 
@@ -77,7 +77,7 @@ public class Cliente extends Usuario {
         if (this.clave == null || this.clave.equals("") ||
             this.psswd == null || this.psswd.equals("")) {
             throw new Exception("Cliente.insertar: error de programación, faltan datos");
-	} else {
+    } else {
             nRet = 0;
             sQuery = "begin;"
                     + "insert into usuario (clave, psswd, tipo)" +
@@ -93,15 +93,15 @@ public class Cliente extends Usuario {
               supone que ya viene conectado*/
             if (oAD == null){
                 oAD = new AccesoDatos();
-		oAD.conectar();
-		nRet = oAD.ejecutarComando(sQuery);
-		oAD.desconectar();
+        oAD.conectar();
+        nRet = oAD.ejecutarComando(sQuery);
+        oAD.desconectar();
                 oAD = null;
             }
             else{
-		nRet = oAD.ejecutarComando(sQuery);
+        nRet = oAD.ejecutarComando(sQuery);
             }
-	}
+    }
         return nRet;
     }
 }

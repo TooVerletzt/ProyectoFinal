@@ -22,8 +22,8 @@ public class Usuario implements java.io.Serializable {
         if (this.clave == null || this.clave.equals("") ||
             this.psswd == null || this.psswd.equals("")) {
             throw new Exception("Usuario.buscar: error de programación, falta indicar clave o contraseña");
-	}
-	else {
+    }
+    else {
             sQuery = "select clave, psswd" +
                     " from  usuario" +
                     " where clave = '" + this.clave +
@@ -34,21 +34,21 @@ public class Usuario implements java.io.Serializable {
               supone que ya viene conectado*/
             if (oAD == null){
                 oAD = new AccesoDatos();
-		oAD.conectar();
-		rst = oAD.ejecutarConsulta(sQuery);
-		oAD.desconectar();
+        oAD.conectar();
+        rst = oAD.ejecutarConsulta(sQuery);
+        oAD.desconectar();
                 oAD = null;
             }
             else{
-		rst = oAD.ejecutarConsulta(sQuery);
+        rst = oAD.ejecutarConsulta(sQuery);
             }
             if (rst != null && rst.size() == 1) {
                 Vector<Object> vRowTemp = (Vector)rst.elementAt(0);
-		this.clave = (String) vRowTemp.elementAt(0);
+        this.clave = (String) vRowTemp.elementAt(0);
                 this.psswd = (String) vRowTemp.elementAt(1);
                 bRet = true;
             }
-	}
+    }
         return bRet;
     }
 
@@ -59,8 +59,8 @@ public class Usuario implements java.io.Serializable {
         if (this.clave == null || this.clave.equals("") ||
             this.psswd == null || this.psswd.equals("")) {
             throw new Exception("Usuario.insertar: error de programación, faltan datos");
-	}
-	else {
+    }
+    else {
             sQuery = "insert into usuario (clave, psswd, tipo)" +
                     " values ('" + this.clave + "', '" + this.psswd + "', 0);";
 
@@ -68,15 +68,15 @@ public class Usuario implements java.io.Serializable {
               supone que ya viene conectado*/
             if (oAD == null){
                 oAD = new AccesoDatos();
-		oAD.conectar();
-		nRet = oAD.ejecutarComando(sQuery);
-		oAD.desconectar();
+        oAD.conectar();
+        nRet = oAD.ejecutarComando(sQuery);
+        oAD.desconectar();
                 oAD = null;
             }
             else{
-		nRet = oAD.ejecutarComando(sQuery);
+        nRet = oAD.ejecutarComando(sQuery);
             }
-	}
+    }
         return nRet;
     }
 }

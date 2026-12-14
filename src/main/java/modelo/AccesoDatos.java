@@ -34,7 +34,7 @@ public final class AccesoDatos {
     public void conectar() throws Exception {
 
         try
-		{
+        {
             Class.forName ("org.postgresql.Driver").newInstance();
             oConexion = DriverManager.getConnection(sUrl, sUsr, sPwd);
         } catch(SQLException e) {
@@ -76,10 +76,10 @@ public final class AccesoDatos {
             nNumCols = rsmd.getColumnCount();
             vrset = convierteAVector(rset, rsmd, nNumCols);
         } finally {
-        	if(rset != null){
-	            rset.close();
-	            stmt.close();
-	         }
+            if(rset != null){
+                rset.close();
+                stmt.close();
+             }
             rset = null;
             stmt = null;
         }
@@ -203,21 +203,21 @@ public final class AccesoDatos {
      * Si la cadena contiene comillas en la base de datos, convierte a código.
      * @return String cadena sin las comillas internas.
      */
-	private String doubleQuote(String psCadena){
-		if(psCadena == null){
-			psCadena = "";
-		}
-		String CadenaEntrada="";
-		if(psCadena.equals("")){
-			return psCadena;
-		} else if(psCadena.equals("\"")){
-			return "&quot;";
-		} else {
-			int indice = -2;
-			CadenaEntrada=psCadena;
-			while((indice = CadenaEntrada.indexOf("\"",indice+2))!=-1)
-				CadenaEntrada=CadenaEntrada.substring(0,CadenaEntrada.indexOf("\"",indice))+"&quot;"+CadenaEntrada.substring(CadenaEntrada.indexOf("\"",indice)+1);
-		}
-		return CadenaEntrada;
-	}
+    private String doubleQuote(String psCadena){
+        if(psCadena == null){
+            psCadena = "";
+        }
+        String CadenaEntrada="";
+        if(psCadena.equals("")){
+            return psCadena;
+        } else if(psCadena.equals("\"")){
+            return "&quot;";
+        } else {
+            int indice = -2;
+            CadenaEntrada=psCadena;
+            while((indice = CadenaEntrada.indexOf("\"",indice+2))!=-1)
+                CadenaEntrada=CadenaEntrada.substring(0,CadenaEntrada.indexOf("\"",indice))+"&quot;"+CadenaEntrada.substring(CadenaEntrada.indexOf("\"",indice)+1);
+        }
+        return CadenaEntrada;
+    }
 }
