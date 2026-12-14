@@ -17,15 +17,15 @@ import java.util.Vector;
  */
 public final class AccesoDatos {
 
-    private static String sUrl = null;  // sUrl de conexión
-    private static String sUsr = null; // Usuario
-    private static String sPwd = null;  // Contraseña
+    private String sUrl = null;  // sUrl de conexión
+    private String sUsr = null; // Usuario
+    private String sPwd = null;  // Contraseña
     private java.sql.Connection oConexion;  // La conexión
 
    public AccesoDatos() throws Exception {
-        sUrl = "jdbc:postgresql://localhost/tiendasw";
-        sUsr = "usrtiendasw";
-        sPwd = "usrtiendasw";
+        sUrl = System.getenv("SOFTW_DB_URL");
+        sUsr = System.getenv("SOFTW_DB_USER");
+        sPwd = System.getenv("SOFTW_DB_PASSWORD");
     }
 
     /**
@@ -35,7 +35,7 @@ public final class AccesoDatos {
 
         try
         {
-            Class.forName ("org.postgresql.Driver").newInstance();
+            Class.forName("org.postgresql.Driver");
             oConexion = DriverManager.getConnection(sUrl, sUsr, sPwd);
         } catch(SQLException e) {
             throw e;
@@ -50,14 +50,7 @@ public final class AccesoDatos {
         oConexion.close();
     }
 
-    /**
-     * Código que se ejecuta cuando este objeto es colectado.
-     */
-    @Override
-    public void finalize() throws Exception{
-        oConexion.close();
-        oConexion = null;
-    }
+    
 
     /**
      * Realiza una consulta a la base de datos y retorna un vector de resultados.
