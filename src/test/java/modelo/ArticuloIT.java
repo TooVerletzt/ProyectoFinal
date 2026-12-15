@@ -77,7 +77,59 @@ class ArticuloIT {
         assertEquals(12, articulo.buscarTodos().length);
     }
 
+    @Test
+    void altaEdicionYLecturaConservanCaracteresLiterales() throws Exception {
+        Articulo nuevo = prepararArticulo();
+        nuevo.setNombre("Edición d'Ávila 50%_Pro");
+        nuevo.setMarca("Taller O'Connor");
+        nuevo.setDescripcion("Guía \"rápida\"; versión de prueba");
+        assertEquals(1, nuevo.insertar());
+
+        Articulo guardado = buscarArticulo();
+        assertEquals(nuevo.getNombre(), guardado.getNombre());
+        assertEquals(nuevo.getMarca(), guardado.getMarca());
+        assertEquals(nuevo.getDescripcion(), guardado.getDescripcion());
+
+        guardado.setDescripcion("Manual d'Ávila; \"segunda edición\"");
+        guardado.setRequisitosSW("Complemento O'Connor");
+        assertEquals(1, guardado.modificar());
+        Articulo publicado = repo.buscar("d'Ávila", nuevo.getMarca(), nuevo.getTipo(), 1, 5).articulos()[0];
+        assertEquals(guardado.getDescripcion(), publicado.getDescripcion());
+        assertEquals(guardado.getRequisitosSW(), publicado.getRequisitosSW());
+        assertEquals(guardado.getDescripcion(), buscarArticulo().getDescripcion());
+    }
+
+    @Test
+    void unaClaveConPuntuacionNoModificaNiEliminaOtroArticulo() throws Exception {
+        Articulo nuevo = insertarArticulo();
+        Articulo inexistente = buscarArticulo();
+        inexistente.setClave("QAW'001");
+        inexistente.setNombre("Nombre que no debe guardarse");
+        assertFalse(inexistente.buscar());
+        assertEquals(0, inexistente.modificar());
+        assertEquals(0, inexistente.eliminar());
+        assertEquals(nuevo.getNombre(), buscarArticulo().getNombre());
+        assertEquals(0, consultarFila().baja());
+    }
+
+    @Test
+    void elAltaDuplicadaConservaElArticuloAnterior() throws Exception {
+        Articulo primero = insertarArticulo();
+        Articulo duplicado = prepararArticulo();
+        duplicado.setNombre("Nombre duplicado");
+        var error = assertThrows(java.sql.SQLException.class, duplicado::insertar);
+        assertEquals("23505", error.getSQLState());
+        assertEquals(primero.getNombre(), buscarArticulo().getNombre());
+        assertEquals(1, repo.buscar(CLAVE, "", "", 1, 5).total());
+    }
+
     private Articulo insertarArticulo() throws Exception {
+        Articulo articulo = prepararArticulo();
+        assertEquals(1, articulo.insertar());
+        return articulo;
+    }
+
+    private Articulo prepararArticulo() {
         Articulo articulo = new Articulo();
         articulo.setClave(CLAVE);
         articulo.setNombre("Editor persistente");
@@ -89,7 +141,6 @@ class ArticuloIT {
         articulo.setRequisitosHW("4 GB RAM");
         articulo.setRequisitosSW("Linux");
         articulo.setDescripcion("Alta de prueba");
-        assertEquals(1, articulo.insertar());
         return articulo;
     }
 
