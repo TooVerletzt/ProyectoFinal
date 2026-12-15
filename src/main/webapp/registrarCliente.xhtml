@@ -13,45 +13,67 @@
                 <p><h:outputText value="&nbsp;"/></p>
                 <p><br/><br/></p>
                 <div style="height:8px"></div>
-                <h:form>
+                <h:form rendered="#{not oIdentificado.identificado}">
+                    <h:messages style="color:red;"/>
                     <h:panelGrid>
                         <h:outputText id="avisoNick"/>
                         <h:outputText class="txtTexto" value="Nombre de la cuenta:"/>
-                        <h:inputText id="txtNick" class="fondo" name="txtNick"/>
+                        <h:inputText id="txtNick" class="fondo" value="#{registroCliente.cliente.clave}" required="true">
+                            <f:validateRegex pattern="[A-Za-z]{3,20}"/>
+                        </h:inputText>
 
                         <h:outputText id="avisoPsswd"/>
                         <h:outputText class="txtTexto" value="Contrase&ntilde;a:"/>
-                        <h:inputSecret id="txtPsswd1" class="fondo" name="txtPsswd1"/>
+                        <h:inputSecret id="txtPsswd1" class="fondo" value="#{registroCliente.cliente.psswd}" required="true">
+                            <f:validateRegex pattern="(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{6,12}"/>
+                        </h:inputSecret>
                         <h:outputText class="txtTexto" value="Repetir contrase&ntilde;a:"/>
-                        <h:inputSecret id="txtPsswd2" class="fondo" name="txtPsswd2"/>
+                        <h:inputSecret id="txtPsswd2" class="fondo" value="#{registroCliente.confirmacion}" required="true">
+                            <f:validateLength minimum="6" maximum="12"/>
+                        </h:inputSecret>
 
                         <h:outputText id="avisoNom"/>
                         <h:outputText class="txtTexto" value="Nombre:"/>
-                        <h:inputText id="txtNom" class="fondo" name="txtNom"/>
+                        <h:inputText id="txtNom" class="fondo" value="#{registroCliente.cliente.nombreUsuario}" required="true">
+                            <f:validateLength maximum="20"/>
+                            <f:validateRegex pattern="[\p{L}][\p{L}\p{M} ’'\-]*"/>
+                        </h:inputText>
 
                         <h:outputText id="avisoApP"/>
                         <h:outputText class="txtTexto" value="Apellido paterno:"/>
-                        <h:inputText id="txtApP" class="fondo" name="txtApP"/>
+                        <h:inputText id="txtApP" class="fondo" value="#{registroCliente.cliente.apellidoP}" required="true">
+                            <f:validateLength maximum="20"/>
+                            <f:validateRegex pattern="[\p{L}][\p{L}\p{M} ’'\-]*"/>
+                        </h:inputText>
 
                         <h:outputText id="avisoApM"/>
                         <h:outputText class="txtTexto" value="Apellido materno:"/>
-                        <h:inputText id="txtApM" class="fondo" name="txtApM"/>
+                        <h:inputText id="txtApM" class="fondo" value="#{registroCliente.cliente.apellidoM}" required="true">
+                            <f:validateLength maximum="20"/>
+                            <f:validateRegex pattern="[\p{L}][\p{L}\p{M} ’'\-]*"/>
+                        </h:inputText>
 
                         <h:outputText id="avisoTel"/>
                         <h:outputText class="txtTexto" value="Tel&eacute;fono fijo:"/>
-                        <h:inputText id="txtTel" class="fondo" name="txtTel"/>
+                        <h:inputText id="txtTel" class="fondo" value="#{registroCliente.cliente.telefonoF}" required="true">
+                            <f:validateRegex pattern="[0-9]{10}"/>
+                        </h:inputText>
 
                         <h:outputText id="avisoCel"/>
                         <h:outputText class="txtTexto" value="Tel&eacute;fono celular:"/>
-                        <h:inputText id="txtCel" class="fondo" name="txtCel"/>
+                        <h:inputText id="txtCel" class="fondo" value="#{registroCliente.cliente.telefonoC}">
+                            <f:validateRegex pattern="(?:[0-9]{10})?"/>
+                        </h:inputText>
 
                         <h:outputText id="avisoCorreoE"/>
                         <h:outputText class="txtTexto" value="Correo electr&oacute;nico:"/>
-                        <h:inputText id="txtCorreoE" class="fondo" name="txtCorreoE"/>
+                        <h:inputText id="txtCorreoE" class="fondo" value="#{registroCliente.cliente.correoE}" required="true">
+                            <f:validateLength maximum="60"/>
+                            <f:validateRegex pattern="[^\s@]+@[^\s@]+\.[^\s@]+"/>
+                        </h:inputText>
 
                         <f:facet name="footer">
-                            <h:commandButton class="submit2" value="Enviar" action="clienteRegistrado"
-                                             onclick="return validar(txtNick.value, txtPsswd1.value, txtPsswd2.value, txtNom.value, txtApP.value, txtApM.value, txtTel.value, txtCel.value, txtCorreoE.value);"/>
+                            <h:commandButton class="submit2" value="Enviar" action="#{registroCliente.registrar}"/>
                         </f:facet>
                     </h:panelGrid>
                 </h:form>

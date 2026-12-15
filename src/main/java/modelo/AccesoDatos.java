@@ -1,220 +1,38 @@
 package modelo;
 
-import java.sql.Date;
+import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.ResultSet;
 import java.sql.PreparedStatement;
-import java.sql.ResultSetMetaData;
+import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-import java.sql.Types;
-import java.time.LocalDate;
-import java.util.Vector;
 
-/**
- * Clase que realiza el acceso a la base de datos.
- * Driver, sUrl, sUsr, sPwd están fijos, pero deben leerse de un archivo encriptado
- * Autor: Beatriz A. Olivares Zepahua
- * Fecha: Enero 2004
- */
-public final class AccesoDatos {
+/** Acceso a PostgreSQL mediante consultas parametrizadas. */
+public final class AccesoDatos implements AutoCloseable {
+    private Connection conexion;
 
-    private String sUrl = null;  // sUrl de conexión
-    private String sUsr = null; // Usuario
-    private String sPwd = null;  // Contraseña
-    private java.sql.Connection oConexion;  // La conexión
-
-   public AccesoDatos() throws Exception {
-        sUrl = System.getenv("SOFTW_DB_URL");
-        sUsr = System.getenv("SOFTW_DB_USER");
-        sPwd = System.getenv("SOFTW_DB_PASSWORD");
+    public void conectar() throws ClassNotFoundException, SQLException {
+        Class.forName("org.postgresql.Driver");
+        conexion = DriverManager.getConnection(
+                System.getenv("SOFTW_DB_URL"),
+                System.getenv("SOFTW_DB_USER"),
+                System.getenv("SOFTW_DB_PASSWORD"));
     }
 
-    /**
-     * Realiza la conexión a la base de datos.
-     */
-    public void conectar() throws Exception {
-
-        try
-        {
-            Class.forName("org.postgresql.Driver");
-            oConexion = DriverManager.getConnection(sUrl, sUsr, sPwd);
-        } catch(SQLException e) {
-            throw e;
-        }
+    public void desconectar() throws SQLException {
+        close();
     }
 
-    /**
-     * Realiza la desconexión a la base de datos.
-     */
-    public void desconectar() throws Exception {
-
-        oConexion.close();
-    }
-
-    
-
-    /**
-     * Realiza una consulta a la base de datos y retorna un vector de resultados.
-     */
-    public synchronized Vector ejecutarConsulta(String psQuery) throws Exception {
-
-        Statement stmt = null;
-        ResultSet rset = null;
-        Vector vrset = null;
-        ResultSetMetaData rsmd = null;
-        int nNumCols = 0;
-        try {
-            stmt = oConexion.createStatement();
-            rset = stmt.executeQuery (psQuery);
-            rsmd = rset.getMetaData();
-            nNumCols = rsmd.getColumnCount();
-            vrset = convierteAVector(rset, rsmd, nNumCols);
-        } finally {
-            if(rset != null){
-                rset.close();
-                stmt.close();
-             }
-            rset = null;
-            stmt = null;
-        }
-        return vrset;
-    }
-
-    /**
-     * Realiza una petición de modificación de datos, retornando
-     * un int con el número de registros afectados.
-     */
-    public synchronized int ejecutarComando(String psStatement)
-            throws Exception {
-
-        int ret = 0;
-        Vector vTransaction = new Vector();
-
-        vTransaction.addElement(psStatement);
-        ret = ejecutarComando(vTransaction);
-
-        return ret;
-    }
-
-    /**
-     * Realiza una serie de peticiones de modificación de datos, retornando
-     * un int con el número de registros afectados.
-     * Estas peticiones son ejecutadas todas en una transacción.
-     */
-    public synchronized int ejecutarComando(Vector pvStatement)
-            throws Exception {
-
-        int ret = 0, i=0;
-        Statement stmt = null;
-        String temp = "";
-
-        try {
-            oConexion.setAutoCommit(false);
-            stmt = oConexion.createStatement();
-            for (i=0; i < pvStatement.size(); i++) {
-                temp = (String)pvStatement.elementAt(i);
-                ret += stmt.executeUpdate(temp);
-            }
-            oConexion.commit();
-        } catch(SQLException e) {
-            oConexion.rollback();
-            throw e;
-        } finally {
-            stmt.close();
-            stmt = null;
-        }
-
-        return ret;
-    }
-
-    /**
-     * Recorre un result set y entrega el vector resultante.
-     */
-    private synchronized Vector convierteAVector( ResultSet rset,
-                                              ResultSetMetaData rsmd,
-                                              int nNumCols )
-            throws Exception {
-        Vector vrset = new Vector();
-        Vector vrsettmp = null;
-        int i=0;
-
-        while (rset.next()) {
-            vrsettmp = new Vector();
-            for (i = 1; i <= nNumCols; i++) {
-
-                switch (rsmd.getColumnType(i)) {
-                case Types.REAL:
-                    vrsettmp.addElement(Float.valueOf(rset.getFloat(i)));
-                    break;
-                case Types.CHAR:
-                case Types.VARCHAR:
-                    String varchar = "" + doubleQuote(rset.getString(i));
-                    vrsettmp.addElement(varchar);
-                    break;
-                case Types.INTEGER:
-                    vrsettmp.addElement(Long.valueOf(rset.getLong(i)));
-                    break;
-                case Types.SMALLINT:
-                    vrsettmp.addElement(Integer.valueOf(rset.getInt(i)));
-                    break;
-                case Types.BIGINT:
-                case Types.NUMERIC:
-                case Types.DECIMAL:
-                case Types.DOUBLE:
-                    vrsettmp.addElement(Double.valueOf(rset.getDouble(i)));
-                    break;
-                case Types.DATE:
-                    vrsettmp.addElement(rset.getObject(i, LocalDate.class));
-                    break;
-                case Types.TIME:
-                case Types.TIMESTAMP:
-                    vrsettmp.addElement((rset.getTimestamp(i)==null?null:new Date(rset.getTimestamp(i).getTime())));
-                    break;
-               default:
-                    String str = "" + rset.getString(i);
-                    vrsettmp.addElement(str);
-                } //switch
-            }  //for
-            vrset.addElement(vrsettmp);
-        } //while
-        return vrset;
-    }
-
-    /**
-     * Imprime en forma adecuada este objeto.
-     * @return String los datos del objeto.
-     */
     @Override
-    public String toString() {
-        StringBuffer s = new StringBuffer();
-        s.append("Class = DataAccess \n");
-        s.append("    static sUrl  = " + sUrl + "\n");
-        s.append("    static sUsr = " + sUsr + "\n");
-        s.append("    oConexion = " + oConexion + "\n");
-        return s.toString();
+    public void close() throws SQLException {
+        if (conexion != null) {
+            conexion.close();
+        }
     }
 
-    /**
-     * Si la cadena contiene comillas en la base de datos, convierte a código.
-     * @return String cadena sin las comillas internas.
-     */
-    private String doubleQuote(String psCadena){
-        if(psCadena == null){
-            psCadena = "";
-        }
-        String CadenaEntrada="";
-        if(psCadena.equals("")){
-            return psCadena;
-        } else if(psCadena.equals("\"")){
-            return "&quot;";
-        } else {
-            int indice = -2;
-            CadenaEntrada=psCadena;
-            while((indice = CadenaEntrada.indexOf("\"",indice+2))!=-1)
-                CadenaEntrada=CadenaEntrada.substring(0,CadenaEntrada.indexOf("\"",indice))+"&quot;"+CadenaEntrada.substring(CadenaEntrada.indexOf("\"",indice)+1);
-        }
-        return CadenaEntrada;
+    static AccesoDatos abrir() throws ClassNotFoundException, SQLException {
+        AccesoDatos datos = new AccesoDatos();
+        datos.conectar();
+        return datos;
     }
 
     @FunctionalInterface
@@ -222,25 +40,50 @@ public final class AccesoDatos {
         T leer(ResultSet resultado) throws SQLException;
     }
 
-    /**
-     * Ejecuta una consulta parametrizada y transforma sus resultados.
-     */
-    public synchronized <T> T consultarPreparado(
-            String sql,
-            LectorResultado<T> lector,
-            Object... parametros) throws SQLException {
-
-        try (PreparedStatement consulta =
-                     oConexion.prepareStatement(sql)) {
-
-            for (int i = 0; i < parametros.length; i++) {
-                consulta.setObject(i + 1, parametros[i]);
-            }
-
+    public <T> T consultarPreparado(String sql, LectorResultado<T> lector, Object... parametros)
+            throws SQLException {
+        try (PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            asignarParametros(consulta, parametros);
             try (ResultSet resultado = consulta.executeQuery()) {
                 return lector.leer(resultado);
             }
         }
     }
 
+    int actualizarPreparado(String sql, Object... parametros) throws SQLException {
+        try (PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            asignarParametros(consulta, parametros);
+            return consulta.executeUpdate();
+        }
+    }
+
+    private static void asignarParametros(PreparedStatement consulta, Object[] parametros)
+            throws SQLException {
+        for (int i = 0; i < parametros.length; i++) {
+            consulta.setObject(i + 1, parametros[i]);
+        }
+    }
+
+    @FunctionalInterface
+    interface Operacion {
+        int ejecutar(AccesoDatos datos) throws SQLException;
+    }
+
+    static int enTransaccion(Operacion operacion) throws ClassNotFoundException, SQLException {
+        try (AccesoDatos datos = abrir()) {
+            datos.conexion.setAutoCommit(false);
+            try {
+                int afectadas = operacion.ejecutar(datos);
+                datos.conexion.commit();
+                return afectadas;
+            } catch (SQLException | RuntimeException fallo) {
+                try {
+                    datos.conexion.rollback();
+                } catch (SQLException falloDeReversion) {
+                    fallo.addSuppressed(falloDeReversion);
+                }
+                throw fallo;
+            }
+        }
+    }
 }

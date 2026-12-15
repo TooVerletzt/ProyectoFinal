@@ -2,7 +2,6 @@ package modelo;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -175,35 +174,7 @@ public class CatalogoRepositorio {
 
         Articulo articulo = new Articulo();
 
-        articulo.setClave(resultado.getString("clave"));
-        articulo.setNombre(resultado.getString("nombre"));
-        articulo.setMarca(resultado.getString("marca"));
-
-        articulo.setFechaSalida(
-                resultado.getObject(
-                        "fechasalida",
-                        LocalDate.class));
-
-        articulo.setTipo(resultado.getString("tipo"));
-        articulo.setPrecio(resultado.getFloat("precio"));
-
-        articulo.setExistencia(
-                resultado.getInt("existencia"));
-
-        articulo.setRequisitosHW(
-                resultado.getString("requisitoshw"));
-
-        articulo.setRequisitosSW(
-                resultado.getString("requisitossw"));
-
-        articulo.setDescripcion(
-                resultado.getString("descripcion"));
-
-        articulo.setImagen(resultado.getString("imagen"));
-
-        articulo.setBajaLogica(
-                resultado.getInt("bajalogica"));
-
+        articulo.cargar(resultado);
         return articulo;
     }
 
