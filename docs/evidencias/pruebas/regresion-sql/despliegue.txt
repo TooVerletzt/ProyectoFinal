@@ -1,0 +1,15 @@
+openjdk version "17.0.16" 2025-07-15 LTS
+OpenJDK Runtime Environment Corretto-17.0.16.8.1 (build 17.0.16+8-LTS)
+OpenJDK 64-Bit Server VM Corretto-17.0.16.8.1 (build 17.0.16+8-LTS, mixed mode, sharing)
+a221bcc6741f66baca3ca3f320f80e51ae85d1d046700e55003cf9caa262a147  target/proyecto-final.war
+Version = Eclipse GlassFish 7.1.1 (commit: 8e05816bdc1d25b10d4274e0beea417d4ad412cc)
+Command version executed successfully.
+Application deployed with name proyectofinal.
+Command deploy executed successfully.
+NAME           TYPE   STATUS   
+proyectofinal  <web>  enabled  
+Command list-applications executed successfully.
+Aplicación HTTP 200
+
+WAR comprobado contra 360 archivos del despliegue, excluyendo META-INF. Sin diferencias de contenido.
+Bytecode de Java 17 en 20 clases del WAR.

@@ -1,82 +1,43 @@
 package modelo;
 
-import java.util.Vector;
+import java.io.Serializable;
+import java.sql.SQLException;
 
-public class Usuario implements java.io.Serializable {
+public class Usuario implements Serializable {
     private static final long serialVersionUID = 1L;
+    private static final int ADMINISTRADOR = 0;
     protected String clave;
     protected String psswd;
-
-    AccesoDatos oAD = null;
 
     public void setClave(String clave) { this.clave = clave; }
     public String getClave() { return this.clave; }
     public void setPsswd(String psswd) { this.psswd = psswd; }
     public String getPsswd() { return this.psswd; }
 
-    public boolean buscarCvePwd()throws Exception {
-        boolean bRet = false;
-        Vector<Object> rst = null;
-        String sQuery = "";
-
-        if (this.clave == null || this.clave.equals("") ||
-            this.psswd == null || this.psswd.equals("")) {
-            throw new Exception("Usuario.buscar: error de programación, falta indicar clave o contraseña");
-    }
-    else {
-            sQuery = "select clave, psswd" +
-                    " from  usuario" +
-                    " where clave = '" + this.clave +
-                    "' and psswd = '" + psswd +
-                    "' and tipo=0";
-
-            /*Si oAD es nulo, tiene que crearlo y conectarlo, de otro modo
-              supone que ya viene conectado*/
-            if (oAD == null){
-                oAD = new AccesoDatos();
-        oAD.conectar();
-        rst = oAD.ejecutarConsulta(sQuery);
-        oAD.desconectar();
-                oAD = null;
-            }
-            else{
-        rst = oAD.ejecutarConsulta(sQuery);
-            }
-            if (rst != null && rst.size() == 1) {
-                Vector<Object> vRowTemp = (Vector)rst.elementAt(0);
-        this.clave = (String) vRowTemp.elementAt(0);
-                this.psswd = (String) vRowTemp.elementAt(1);
-                bRet = true;
-            }
-    }
-        return bRet;
+    public boolean buscarCvePwd() throws Exception {
+        validarCredenciales();
+        try (AccesoDatos datos = AccesoDatos.abrir()) {
+            return datos.consultarPreparado(
+                    "SELECT 1 FROM usuario WHERE clave = ? AND psswd = ? AND tipo = ?",
+                    resultado -> resultado.next(), clave, psswd, ADMINISTRADOR);
+        }
     }
 
     public int insertar() throws Exception {
-        int nRet = 0;
-        String sQuery = "";
-
-        if (this.clave == null || this.clave.equals("") ||
-            this.psswd == null || this.psswd.equals("")) {
-            throw new Exception("Usuario.insertar: error de programación, faltan datos");
+        validarCredenciales();
+        try (AccesoDatos datos = AccesoDatos.abrir()) {
+            return insertarCuenta(datos, ADMINISTRADOR);
+        }
     }
-    else {
-            sQuery = "insert into usuario (clave, psswd, tipo)" +
-                    " values ('" + this.clave + "', '" + this.psswd + "', 0);";
 
-            /*Si oAD es nulo, tiene que crearlo y conectarlo, de otro modo
-              supone que ya viene conectado*/
-            if (oAD == null){
-                oAD = new AccesoDatos();
-        oAD.conectar();
-        nRet = oAD.ejecutarComando(sQuery);
-        oAD.desconectar();
-                oAD = null;
-            }
-            else{
-        nRet = oAD.ejecutarComando(sQuery);
-            }
+    final void validarCredenciales() {
+        if (clave == null || clave.isEmpty() || psswd == null || psswd.isEmpty()) {
+            throw new IllegalArgumentException("Falta indicar clave o contraseña.");
+        }
     }
-        return nRet;
+
+    final int insertarCuenta(AccesoDatos datos, int tipo) throws SQLException {
+        return datos.actualizarPreparado("INSERT INTO usuario (clave, psswd, tipo) VALUES (?, ?, ?)",
+                clave, psswd, tipo);
     }
 }

@@ -1,0 +1,38 @@
+Failsafe 3.5.2 · JUnit Jupiter 5.11.4 · Java 17.
+Ejecutadas 24 | Aprobadas 24 | Fallos 0 | Errores 0 | Omitidas 0
+
+Contenedor temporal proyectofinal-it-74d62bef54e92399, puerto 32769
+16.16 (Debian 16.16-1.pgdg13+1)
+Contenedor temporal eliminado: proyectofinal-it-74d62bef54e92399
+Las dos advertencias PSQLException del catálogo corresponden a los casos que adquieren un bloqueo intencional.
+Ambos verificaron que la vista vuelve a cargar al liberar el bloqueo.
+
+modelo.ArticuloIT · 4 casos
+  APROBADA  modificarDatosSinEditarFechaConservaLaFechaOriginal
+  APROBADA  altaEsVisibleEnAmbasConsultasYGuardaUnaFechaBisiesta
+  APROBADA  modificarFechaPersisteElCambioEntreFinEInicioDeAnio
+  APROBADA  bajaLogicaConservaLaFilaYLaExcluyeDeLasConsultasActivas
+
+modelo.CatalogoRepositorioIT · 13 casos
+  APROBADA  devuelveElMaximoDeFilasYCuentaTodoElCatalogo(int, int, int)[1]
+  APROBADA  devuelveElMaximoDeFilasYCuentaTodoElCatalogo(int, int, int)[2]
+  APROBADA  devuelveElMaximoDeFilasYCuentaTodoElCatalogo(int, int, int)[3]
+  APROBADA  informaCeroResultadosSiLaCombinacionNoExiste
+  APROBADA  marcasYCategoriasSonDistintasYExcluyenLasQueSoloTienenBajas
+  APROBADA  encuadraSolicitudesPorDebajoYPorEncimaDeLosLimites
+  APROBADA  losFiltrosIndividualesRecuperanElSubconjuntoCorrespondiente
+  APROBADA  buscaElNombreEnMayusculasYOmiteCoincidenciasDadasDeBaja
+  APROBADA  combinaTextoMarcaYCategoriaYDevuelveLosConteosCorrectos
+  APROBADA  encuentraClaveParcialSinDistinguirMayusculasYRecortaEspacios
+  APROBADA  leeLaFechaBisiestaYLosCamposDeLaFilaSinConversionHoraria
+  APROBADA  lasPaginasSonEstablesYSinSolapamiento
+  APROBADA  conservaAcentosYTrataLosCaracteresEspecialesComoLiterales
+
+modelo.jbs.ConsultaArticulosIT · 7 casos
+  APROBADA  unaConsultaBloqueadaInformaElErrorYPermiteReintentar
+  APROBADA  cargaOpcionesYPrimeraPaginaDesdePostgres
+  APROBADA  laVistaSerializadaPuedeVolverAPaginarConLosFiltrosAplicados
+  APROBADA  ceroCoincidenciasOcultaControlesDePaginacion
+  APROBADA  unFalloAlCargarOpcionesDejaLaVistaEnEstadoDeError
+  APROBADA  respetaLosLimitesLaPaginaFinalYElRetorno
+  APROBADA  filtrarReiniciaLaPaginaYLimpiarRecuperaElCatalogo

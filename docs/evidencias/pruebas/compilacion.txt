@@ -1,0 +1,7 @@
+Amazon Corretto 17.0.16.8.1 · Apache Maven 3.8.7.
+mvn -B -Pintegracion clean verify · BUILD SUCCESS.
+mvn -B clean package · BUILD SUCCESS después de conservar el reporte de cobertura.
+Surefire en el empaquetado · 55 pruebas, 0 fallos, 0 errores, 0 omitidas.
+WAR target/proyecto-final.war · 18 archivos .class con formato de Java 17.
+El WAR no contiene clases de prueba ni la fixture SQL.
+Maven mantiene el aviso de operaciones no verificadas en AccesoDatos.java.

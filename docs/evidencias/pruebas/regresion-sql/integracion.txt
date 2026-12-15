@@ -1,0 +1,50 @@
+Integracion · 34 aprobadas, 0 fallidas, 0 omitidas.
+
+modelo.ArticuloIT
+  APROBADA · altaEdicionYLecturaConservanCaracteresLiterales
+  APROBADA · elAltaDuplicadaConservaElArticuloAnterior
+  APROBADA · modificarDatosSinEditarFechaConservaLaFechaOriginal
+  APROBADA · altaEsVisibleEnAmbasConsultasYGuardaUnaFechaBisiesta
+  APROBADA · unaClaveConPuntuacionNoModificaNiEliminaOtroArticulo
+  APROBADA · modificarFechaPersisteElCambioEntreFinEInicioDeAnio
+  APROBADA · bajaLogicaConservaLaFilaYLaExcluyeDeLasConsultasActivas
+
+modelo.AutenticacionRegistroIT
+  APROBADA · autenticaAdministradorConPuntuacionLiteralSinCoincidenciasParciales
+  APROBADA · laLlaveForaneaImpideCrearUnPerfilSinCuenta
+  APROBADA · unaCuentaDuplicadaConservaElPerfilYLasCredencialesOriginales
+  APROBADA · autenticaAdministradorConCoincidenciaExactaDeCredenciales
+  APROBADA · unErrorAlGuardarElPerfilRevierteLaCuentaYPermiteReintentar
+  APROBADA · laAutenticacionTrataLaPuntuacionComoParteLiteralDelDato
+  APROBADA · registraClienteConPerfilReferenciadoYLoAutenticaSinPrivilegiosAdministrativos
+
+modelo.CatalogoRepositorioIT
+  APROBADA · devuelveElMaximoDeFilasYCuentaTodoElCatalogo(int, int, int)[1]
+  APROBADA · devuelveElMaximoDeFilasYCuentaTodoElCatalogo(int, int, int)[2]
+  APROBADA · devuelveElMaximoDeFilasYCuentaTodoElCatalogo(int, int, int)[3]
+  APROBADA · informaCeroResultadosSiLaCombinacionNoExiste
+  APROBADA · marcasYCategoriasSonDistintasYExcluyenLasQueSoloTienenBajas
+  APROBADA · encuadraSolicitudesPorDebajoYPorEncimaDeLosLimites
+  APROBADA · losFiltrosIndividualesRecuperanElSubconjuntoCorrespondiente
+  APROBADA · buscaElNombreEnMayusculasYOmiteCoincidenciasDadasDeBaja
+  APROBADA · combinaTextoMarcaYCategoriaYDevuelveLosConteosCorrectos
+  APROBADA · encuentraClaveParcialSinDistinguirMayusculasYRecortaEspacios
+  APROBADA · leeLaFechaBisiestaYLosCamposDeLaFilaSinConversionHoraria
+  APROBADA · lasPaginasSonEstablesYSinSolapamiento
+  APROBADA · conservaAcentosYTrataLosCaracteresEspecialesComoLiterales
+
+modelo.jbs.ConsultaArticulosIT
+  APROBADA · unaConsultaBloqueadaInformaElErrorYPermiteReintentar
+  APROBADA · cargaOpcionesYPrimeraPaginaDesdePostgres
+  APROBADA · laVistaSerializadaPuedeVolverAPaginarConLosFiltrosAplicados
+  APROBADA · ceroCoincidenciasOcultaControlesDePaginacion
+  APROBADA · unFalloAlCargarOpcionesDejaLaVistaEnEstadoDeError
+  APROBADA · respetaLosLimitesLaPaginaFinalYElRetorno
+  APROBADA · filtrarReiniciaLaPaginaYLimpiarRecuperaElCatalogo
+
+Contenedor temporal proyectofinal-it-56468260a5aacc45, puerto 32771
+16.16 (Debian 16.16-1.pgdg13+1)
+WARNING: No fue posible consultar el catálogo: PSQLException
+WARNING: No fue posible consultar el catálogo: PSQLException
+Contenedor temporal eliminado: proyectofinal-it-56468260a5aacc45
+Las advertencias corresponden a las dos pruebas intencionales de recuperación ante bloqueo.

@@ -1,0 +1,107 @@
+JaCoCo 0.8.12, combinación de Surefire y Failsafe en una sola ejecución de verificación.
+Se contabilizó todo el código de producción.
+
+SOFT W-LEARN
+  Instrucciones  64,58 % (1843/2854)
+  Ramas  56,00 % (168/300)
+  Líneas  62,14 % (430/692)
+  Métodos  59,15 % (97/164)
+
+modelo/validadores/ValidarFechaSalida
+  Instrucciones  100,00 % (24/24)
+  Ramas  100,00 % (6/6)
+  Líneas  100,00 % (4/4)
+  Métodos  100,00 % (2/2)
+
+modelo/validadores/ValidarUsuarioPsswd
+  Instrucciones  100,00 % (39/39)
+  Ramas  100,00 % (2/2)
+  Líneas  100,00 % (12/12)
+  Métodos  100,00 % (2/2)
+
+modelo/validadores/ValidarUsuarioNombre
+  Instrucciones  100,00 % (39/39)
+  Ramas  100,00 % (2/2)
+  Líneas  100,00 % (12/12)
+  Métodos  100,00 % (2/2)
+
+modelo/jbs/ConsultaArticulos
+  Instrucciones  100,00 % (315/315)
+  Ramas  100,00 % (24/24)
+  Líneas  100,00 % (90/90)
+  Métodos  100,00 % (27/27)
+
+modelo/jbs/Identificado
+  Instrucciones  100,00 % (39/39)
+  Ramas  100,00 % (10/10)
+  Líneas  100,00 % (10/10)
+  Métodos  100,00 % (6/6)
+
+modelo/jbs/LoginJB
+  Instrucciones  0,00 % (0/121)
+  Ramas  0,00 % (0/4)
+  Líneas  0,00 % (0/37)
+  Métodos  0,00 % (0/8)
+
+modelo/jbs/EdicionArticulo
+  Instrucciones  0,00 % (0/166)
+  Ramas  0,00 % (0/26)
+  Líneas  0,00 % (0/50)
+  Métodos  0,00 % (0/9)
+
+modelo/jbs/ImagenArticulo
+  Instrucciones  0,00 % (0/28)
+  Ramas  0,00 % (0/6)
+  Líneas  0,00 % (0/6)
+  Métodos  0,00 % (0/3)
+
+modelo/AccesoDatos
+  Instrucciones  74,32 % (272/366)
+  Ramas  64,29 % (18/28)
+  Líneas  79,41 % (81/102)
+  Métodos  90,00 % (9/10)
+
+modelo/Venta
+  Instrucciones  0,00 % (0/43)
+  Líneas  0,00 % (0/12)
+  Métodos  0,00 % (0/11)
+
+modelo/Usuario
+  Instrucciones  7,69 % (13/169)
+  Ramas  0,00 % (0/24)
+  Líneas  10,00 % (4/40)
+  Métodos  42,86 % (3/7)
+
+modelo/CatalogoRepositorio$Pagina
+  Instrucciones  100,00 % (15/15)
+  Líneas  100,00 % (1/1)
+  Métodos  100,00 % (1/1)
+
+modelo/Cliente
+  Instrucciones  2,41 % (6/249)
+  Ramas  0,00 % (0/24)
+  Líneas  3,64 % (2/55)
+  Métodos  6,67 % (1/15)
+
+modelo/Direccion
+  Instrucciones  0,00 % (0/52)
+  Líneas  0,00 % (0/15)
+  Métodos  0,00 % (0/15)
+
+modelo/CatalogoRepositorio
+  Instrucciones  100,00 % (307/307)
+  Ramas  100,00 % (14/14)
+  Líneas  100,00 % (62/62)
+  Métodos  100,00 % (10/10)
+
+modelo/Articulo
+  Instrucciones  91,06 % (774/850)
+  Ramas  73,02 % (92/126)
+  Líneas  88,37 % (152/172)
+  Métodos  100,00 % (34/34)
+
+modelo/filtro/FiltroAcceso
+  Instrucciones  0,00 % (0/32)
+  Ramas  0,00 % (0/4)
+  Líneas  0,00 % (0/12)
+  Métodos  0,00 % (0/2)
