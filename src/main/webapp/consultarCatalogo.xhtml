@@ -14,6 +14,123 @@
                 <p><h:outputText value="&nbsp;"/></p>
                 <p><br/><br/></p>
                 <div style="height:8px"></div>
+
+                <!-- Filtros del catálogo -->
+                <h:form id="filtrosCatalogo"
+                        styleClass="catalogo-filtros">
+
+                    <h:panelGroup layout="block"
+                                  styleClass="catalogo-titulo">
+                        Buscar productos
+                    </h:panelGroup>
+
+                    <h:outputLabel for="busqueda"
+                                   value="Nombre o clave:"/>
+
+                    <h:inputText id="busqueda"
+                                 value="#{oConsArticulos.busqueda}"
+                                 maxlength="100"
+                                 styleClass="catalogo-input"/>
+
+                    <h:outputLabel for="marca"
+                                   value="Marca:"/>
+
+                    <h:selectOneMenu id="marca"
+                                     value="#{oConsArticulos.marca}"
+                                     styleClass="catalogo-input">
+
+                        <f:selectItem
+                            itemLabel="Todas las marcas"
+                            itemValue=""/>
+
+                        <f:selectItems
+                            value="#{oConsArticulos.marcas}"
+                            var="marca"
+                            itemLabel="#{marca}"
+                            itemValue="#{marca}"/>
+
+                    </h:selectOneMenu>
+
+                    <h:outputLabel for="categoria"
+                                   value="Categoría:"/>
+
+                    <h:selectOneMenu id="categoria"
+                                     value="#{oConsArticulos.categoria}"
+                                     styleClass="catalogo-input">
+
+                        <f:selectItem
+                            itemLabel="Todas las categorías"
+                            itemValue=""/>
+
+                        <f:selectItems
+                            value="#{oConsArticulos.categorias}"
+                            var="categoria"
+                            itemLabel="#{categoria}"
+                            itemValue="#{categoria}"/>
+
+                    </h:selectOneMenu>
+
+                    <h:outputLabel for="tamPagina"
+                                   value="Productos por página:"/>
+
+                    <h:selectOneMenu id="tamPagina"
+                                     value="#{oConsArticulos.tamPagina}"
+                                     styleClass="catalogo-input">
+
+                        <f:selectItem itemLabel="5" itemValue="5"/>
+                        <f:selectItem itemLabel="10" itemValue="10"/>
+                        <f:selectItem itemLabel="20" itemValue="20"/>
+
+                    </h:selectOneMenu>
+
+                    <h:panelGroup layout="block"
+                                  styleClass="catalogo-acciones">
+
+                        <h:commandButton
+                            id="buscar"
+                            value="Buscar"
+                            action="#{oConsArticulos.buscar}"
+                            styleClass="catalogo-boton"/>
+
+                        <h:commandButton
+                            id="limpiar"
+                            value="Limpiar"
+                            action="#{oConsArticulos.limpiar}"
+                            styleClass="catalogo-boton"/>
+
+                    </h:panelGroup>
+
+                    <h:messages styleClass="catalogo-error"/>
+
+                </h:form>
+
+                <h:panelGroup layout="block"
+                              styleClass="catalogo-resultados"
+                              rendered="#{not oConsArticulos.errorCarga}">
+
+                    <h:outputText
+                        value="Resultados encontrados: #{oConsArticulos.totalResultados}"/>
+
+                </h:panelGroup>
+
+                <h:panelGroup layout="block"
+                              styleClass="catalogo-vacio"
+                              rendered="#{oConsArticulos.sinResultados}">
+
+                    <h:outputText
+                        value="No se encontraron productos con los filtros seleccionados."/>
+
+                </h:panelGroup>
+
+                <h:panelGroup layout="block"
+                              styleClass="catalogo-error"
+                              rendered="#{oConsArticulos.errorCarga}">
+
+                    <h:outputText
+                        value="No fue posible cargar el catálogo. Intente nuevamente."/>
+
+                </h:panelGroup>
+
                 <h:form id="articulos">
                     <h:dataTable value="#{oConsArticulos.lista}" var="oArt" border="1" width="650px" styleClass="tablaCreada">
                         <h:column>
@@ -100,6 +217,33 @@
                         </h:commandButton>
                     </tr>
                 </h:form>
+
+                <!-- Paginación del catálogo -->
+                <h:form id="paginacionCatalogo"
+                        styleClass="catalogo-paginacion"
+                        rendered="#{oConsArticulos.totalPaginas gt 0}">
+
+                    <h:commandButton
+                        id="anterior"
+                        value="Anterior"
+                        action="#{oConsArticulos.anterior}"
+                        disabled="#{not oConsArticulos.hayAnterior}"
+                        styleClass="catalogo-boton"/>
+
+                    <h:outputText
+                        styleClass="catalogo-pagina"
+                        value="Página #{oConsArticulos.paginaActual} de #{oConsArticulos.totalPaginas}"/>
+
+                    <h:commandButton
+                        id="siguiente"
+                        value="Siguiente"
+                        action="#{oConsArticulos.siguiente}"
+                        disabled="#{not oConsArticulos.haySiguiente}"
+                        styleClass="catalogo-boton"/>
+
+                </h:form>
+
+
                 <div style="height:10px"></div>
                 <div style="height:15px; width: 100%"></div>
             </div>
