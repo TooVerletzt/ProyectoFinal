@@ -1,0 +1,8 @@
+Incidencias de la ejecución funcional
+Comprobaciones fuera de la matriz que requirieron atención.
+CP-01 se repitió a partir del enlace de Inicio tras un tiempo de espera. CP-04 se repitió verificando los campos de cantidad y las casillas directamente. Las dos comprobaciones aprobaron.
+Sin fallos ni bloqueos en los casos comprobados.
+
+Entradas de nivel SEVERE en GlassFish durante el intervalo observado 0.
+Clases de excepción registradas ninguna.
+La respuesta 403 del cliente al solicitar edición corresponde al control de acceso esperado.

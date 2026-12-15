@@ -1,0 +1,83 @@
+Consultas observadas en proyectofinal-db, base tiendasw. Todas dentro de BEGIN READ ONLY y ROLLBACK.
+Consulta por clave o por bajalogica = 0, ordenada por clave. Los datos ficticios se escribieron mediante la aplicación.
+
+Comparación de las filas completas de los originales (12 columnas por fila)
+clave | baja inicial | baja final | SHA-256 inicial | SHA-256 final
+SW00001 | 0 | 0 | 6451ad60a8e9ef5a21fea173f1f00f99f0e5a97a8a7be34359c4d00cbcac8561 | 6451ad60a8e9ef5a21fea173f1f00f99f0e5a97a8a7be34359c4d00cbcac8561
+SW00002 | 0 | 0 | 9afd192f24c264de1dd13e5364945180ef144a7d12fb2d127c23f573d22d80c8 | 9afd192f24c264de1dd13e5364945180ef144a7d12fb2d127c23f573d22d80c8
+SW00003 | 0 | 0 | 8156b334a0cbd3e9d3f8dc1e2a326f6cc470d0873f93c2e4e97c3b1dd05c9892 | 8156b334a0cbd3e9d3f8dc1e2a326f6cc470d0873f93c2e4e97c3b1dd05c9892
+SW00004 | 0 | 0 | 4f08b7a4d4b9fbb197b1e7759b10a6caf1d9372d3ad493bf0c59fd12842366ae | 4f08b7a4d4b9fbb197b1e7759b10a6caf1d9372d3ad493bf0c59fd12842366ae
+
+Resultado final de los temporales
+clave | nombre | marca | categoría | existencia | bajalogica
+SW09001 | QA Temporal Café & Diseño 50%_Pro | QA Temporal | Prueba | 8 | 1
+SW09002 | QA Temporal Multimedia Editado | QA Temporal | Prueba | 12 | 1
+
+Filas originales antes
+[{"bajalogica": 0, "clave": "SW00001", "marca": "Microsoft", "nombre": "Office 2010", "tipo": "Ofimática"}, {"bajalogica": 0, "clave": "SW00002", "marca": "Microsoft", "nombre": "Windows 7 Ultimate 32 & 64 bits", "tipo": "Operativo"}, {"bajalogica": 0, "clave": "SW00003", "marca": "AutoDesk", "nombre": "AutoCAD", "tipo": "Desarrollo"}, {"bajalogica": 0, "clave": "SW00004", "marca": "Rosetta Stone Ltd", "nombre": "Rosetta Stone", "tipo": "Educativo"}]
+
+Catálogo activo antes
+[{"bajalogica": 0, "clave": "SW00001", "marca": "Microsoft", "nombre": "Office 2010", "tipo": "Ofimática"}, {"bajalogica": 0, "clave": "SW00002", "marca": "Microsoft", "nombre": "Windows 7 Ultimate 32 & 64 bits", "tipo": "Operativo"}, {"bajalogica": 0, "clave": "SW00003", "marca": "AutoDesk", "nombre": "AutoCAD", "tipo": "Desarrollo"}, {"bajalogica": 0, "clave": "SW00004", "marca": "Rosetta Stone Ltd", "nombre": "Rosetta Stone", "tipo": "Educativo"}]
+
+Disponibilidad de SW09001
+[]
+
+Disponibilidad de SW09002
+[]
+
+Disponibilidad inmediata de SW09001
+[]
+
+Después del alta SW09001
+[{"bajalogica": 0, "clave": "SW09001", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 8, "fechasalida": "2026-12-01", "imagen": "SW09001", "marca": "QA Temporal", "nombre": "QA Temporal Café & Diseño 50%_Pro", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Disponibilidad inmediata de SW09002
+[]
+
+Después del alta SW09002
+[{"bajalogica": 0, "clave": "SW09002", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 8, "fechasalida": "2026-12-01", "imagen": "SW09002", "marca": "QA Temporal", "nombre": "QA Temporal Multimedia", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Productos activos para la paginación
+[{"bajalogica": 0, "clave": "SW00001", "marca": "Microsoft", "nombre": "Office 2010", "tipo": "Ofimática"}, {"bajalogica": 0, "clave": "SW00002", "marca": "Microsoft", "nombre": "Windows 7 Ultimate 32 & 64 bits", "tipo": "Operativo"}, {"bajalogica": 0, "clave": "SW00003", "marca": "AutoDesk", "nombre": "AutoCAD", "tipo": "Desarrollo"}, {"bajalogica": 0, "clave": "SW00004", "marca": "Rosetta Stone Ltd", "nombre": "Rosetta Stone", "tipo": "Educativo"}, {"bajalogica": 0, "clave": "SW09001", "marca": "QA Temporal", "nombre": "QA Temporal Café & Diseño 50%_Pro", "tipo": "Prueba"}, {"bajalogica": 0, "clave": "SW09002", "marca": "QA Temporal", "nombre": "QA Temporal Multimedia", "tipo": "Prueba"}]
+
+Antes de edición desde segunda página
+[{"bajalogica": 0, "clave": "SW09002", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 8, "fechasalida": "2026-12-01", "imagen": "SW09002", "marca": "QA Temporal", "nombre": "QA Temporal Multimedia", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Después de edición desde segunda página
+[{"bajalogica": 0, "clave": "SW09002", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 12, "fechasalida": "2026-12-01", "imagen": "SW09002", "marca": "QA Temporal", "nombre": "QA Temporal Multimedia Editado", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Temporal previo a la prueba de baja
+[{"bajalogica": 0, "clave": "SW09001", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 8, "fechasalida": "2026-12-01", "imagen": "SW09001", "marca": "QA Temporal", "nombre": "QA Temporal Café & Diseño 50%_Pro", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Antes de baja SW09001
+[{"bajalogica": 0, "clave": "SW09001", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 8, "fechasalida": "2026-12-01", "imagen": "SW09001", "marca": "QA Temporal", "nombre": "QA Temporal Café & Diseño 50%_Pro", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Después de baja SW09001
+[{"bajalogica": 1, "clave": "SW09001", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 8, "fechasalida": "2026-12-01", "imagen": "SW09001", "marca": "QA Temporal", "nombre": "QA Temporal Café & Diseño 50%_Pro", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Temporal previo a la prueba de baja
+[{"bajalogica": 0, "clave": "SW09002", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 12, "fechasalida": "2026-12-01", "imagen": "SW09002", "marca": "QA Temporal", "nombre": "QA Temporal Multimedia Editado", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Antes de baja SW09002
+[{"bajalogica": 0, "clave": "SW09002", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 12, "fechasalida": "2026-12-01", "imagen": "SW09002", "marca": "QA Temporal", "nombre": "QA Temporal Multimedia Editado", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Después de baja SW09002
+[{"bajalogica": 1, "clave": "SW09002", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 12, "fechasalida": "2026-12-01", "imagen": "SW09002", "marca": "QA Temporal", "nombre": "QA Temporal Multimedia Editado", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Comprobación de limpieza SW09001
+[{"bajalogica": 1, "clave": "SW09001", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 8, "fechasalida": "2026-12-01", "imagen": "SW09001", "marca": "QA Temporal", "nombre": "QA Temporal Café & Diseño 50%_Pro", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Comprobación de limpieza SW09002
+[{"bajalogica": 1, "clave": "SW09002", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 12, "fechasalida": "2026-12-01", "imagen": "SW09002", "marca": "QA Temporal", "nombre": "QA Temporal Multimedia Editado", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Filas originales al cierre
+[{"bajalogica": 0, "clave": "SW00001", "marca": "Microsoft", "nombre": "Office 2010", "tipo": "Ofimática"}, {"bajalogica": 0, "clave": "SW00002", "marca": "Microsoft", "nombre": "Windows 7 Ultimate 32 & 64 bits", "tipo": "Operativo"}, {"bajalogica": 0, "clave": "SW00003", "marca": "AutoDesk", "nombre": "AutoCAD", "tipo": "Desarrollo"}, {"bajalogica": 0, "clave": "SW00004", "marca": "Rosetta Stone Ltd", "nombre": "Rosetta Stone", "tipo": "Educativo"}]
+
+Catálogo activo al cierre
+[{"bajalogica": 0, "clave": "SW00001", "marca": "Microsoft", "nombre": "Office 2010", "tipo": "Ofimática"}, {"bajalogica": 0, "clave": "SW00002", "marca": "Microsoft", "nombre": "Windows 7 Ultimate 32 & 64 bits", "tipo": "Operativo"}, {"bajalogica": 0, "clave": "SW00003", "marca": "AutoDesk", "nombre": "AutoCAD", "tipo": "Desarrollo"}, {"bajalogica": 0, "clave": "SW00004", "marca": "Rosetta Stone Ltd", "nombre": "Rosetta Stone", "tipo": "Educativo"}]
+
+Temporales al cierre
+[{"bajalogica": 1, "clave": "SW09001", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 8, "fechasalida": "2026-12-01", "imagen": "SW09001", "marca": "QA Temporal", "nombre": "QA Temporal Café & Diseño 50%_Pro", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}, {"bajalogica": 1, "clave": "SW09002", "descripcion": "Artículo ficticio de verificación del catálogo.", "existencia": 12, "fechasalida": "2026-12-01", "imagen": "SW09002", "marca": "QA Temporal", "nombre": "QA Temporal Multimedia Editado", "precio": 275.5, "requisitoshw": "4 GB RAM", "requisitossw": "Windows 11", "tipo": "Prueba"}]
+
+Catálogo activo para repetir los casos de roles
+[{"bajalogica": 0, "clave": "SW00001", "marca": "Microsoft", "nombre": "Office 2010", "tipo": "Ofimática"}, {"bajalogica": 0, "clave": "SW00002", "marca": "Microsoft", "nombre": "Windows 7 Ultimate 32 & 64 bits", "tipo": "Operativo"}, {"bajalogica": 0, "clave": "SW00003", "marca": "AutoDesk", "nombre": "AutoCAD", "tipo": "Desarrollo"}, {"bajalogica": 0, "clave": "SW00004", "marca": "Rosetta Stone Ltd", "nombre": "Rosetta Stone", "tipo": "Educativo"}]

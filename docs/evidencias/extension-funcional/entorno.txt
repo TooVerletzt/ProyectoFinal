@@ -1,0 +1,14 @@
+SOFT W-LEARN · Extensión funcional
+Rama 005-extension-funcional y commit beb5118f3f552c3c66c78e20ae3fbd4550347ef4.
+Intervalo 15/12/2026 17:05:29 CST a 15/12/2026 17:07:51 CST.
+Aplicación http://localhost:8082/ProyectoFinal/. Eclipse GlassFish 7.1.1.
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) · proyectofinal-db / tiendasw.
+Playwright 1.65.1 y Chrome 146.0.7680.153 headless, 1920 × 1080.
+
+SHA-256 del WAR existente 92328890decf7507cb9d6213859c1875c37a098f0d78f7a1bb313cf3804badaa
+Entradas comparadas con el despliegue (sin META-INF) 358
+Diferencias 0
+
+Empaquetado solicitado con Amazon Corretto 17.
+mvn clean package · BUILD SUCCESS.
+El registro de Maven no informó pruebas unitarias ejecutadas.
