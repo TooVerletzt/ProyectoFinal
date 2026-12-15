@@ -1,0 +1,66 @@
+Unitarias · 55 aprobadas, 0 fallidas, 0 omitidas.
+
+modelo.ArticuloTest
+  APROBADA · sinFechaNoSePublicaAunqueTengaExistencias
+  APROBADA · modificarRechazaExistenciaCeroSegunLaReglaActual
+  APROBADA · altaRechazaEstadoDeBajaFueraDelRango
+  APROBADA · laSesionConservaUnaFechaBisiestaYLosDatosDelArticulo
+  APROBADA · elDiaDeSalidaYaSePuedeAgregarAlCarrito
+  APROBADA · buscarYEliminarRechazanClaveVaciaAntesDeConectar
+  APROBADA · publicadoConExistenciaCeroNoEstaDisponible
+  APROBADA · fechaFuturaPermiteApartar
+  APROBADA · guardarRechazaDatosIncompletosAntesDeConectar
+  APROBADA · altaYEdicionValidanCamposObligatorios(String, Consumer)[1]
+  APROBADA · altaYEdicionValidanCamposObligatorios(String, Consumer)[2]
+  APROBADA · altaYEdicionValidanCamposObligatorios(String, Consumer)[3]
+  APROBADA · altaYEdicionValidanCamposObligatorios(String, Consumer)[4]
+  APROBADA · altaYEdicionValidanCamposObligatorios(String, Consumer)[5]
+  APROBADA · altaYEdicionValidanCamposObligatorios(String, Consumer)[6]
+  APROBADA · altaYEdicionValidanCamposObligatorios(String, Consumer)[7]
+  APROBADA · altaYEdicionValidanCamposObligatorios(String, Consumer)[8]
+
+modelo.CatalogoRepositorioTest
+  APROBADA · rechazaTamanosFueraDelContratoAntesDeConectar(int)[1]
+  APROBADA · rechazaTamanosFueraDelContratoAntesDeConectar(int)[2]
+  APROBADA · rechazaTamanosFueraDelContratoAntesDeConectar(int)[3]
+  APROBADA · rechazaTamanosFueraDelContratoAntesDeConectar(int)[4]
+  APROBADA · rechazaTamanosFueraDelContratoAntesDeConectar(int)[5]
+
+modelo.jbs.ConsultaArticulosTest
+  APROBADA · unTamanoInvalidoConservaElTamanoAnterior(int)[1]
+  APROBADA · unTamanoInvalidoConservaElTamanoAnterior(int)[2]
+  APROBADA · unTamanoInvalidoConservaElTamanoAnterior(int)[3]
+  APROBADA · unTamanoInvalidoConservaElTamanoAnterior(int)[4]
+  APROBADA · admiteLosTamanosOfrecidosPorLaVista(int)[1]
+  APROBADA · admiteLosTamanosOfrecidosPorLaVista(int)[2]
+  APROBADA · admiteLosTamanosOfrecidosPorLaVista(int)[3]
+  APROBADA · unaVistaNuevaTieneCatalogoVacioYPaginacionInactiva
+  APROBADA · laVistaSerializadaRetieneLosFiltrosIngresados
+  APROBADA · losBotonesEnLosLimitesNoCambianUnaVistaSinResultados
+
+modelo.jbs.IdentificadoTest
+  APROBADA · elClienteNoTienePermisosAdministrativos
+  APROBADA · laSesionSerializadaConservaLaIdentidadYElTipoDeUsuario
+  APROBADA · retirarElUsuarioEliminaLosPermisosDeLaSesion
+  APROBADA · elVisitanteNoTienePermisos
+  APROBADA · elUsuarioAdministradorNoEsCliente
+
+modelo.validadores.ValidadoresTest
+  APROBADA · nombreAceptaLosLimitesAlfanumericos(String)[1]
+  APROBADA · nombreAceptaLosLimitesAlfanumericos(String)[2]
+  APROBADA · nombreRechazaLongitudesYCaracteresInvalidos(String)[1]
+  APROBADA · nombreRechazaLongitudesYCaracteresInvalidos(String)[2]
+  APROBADA · nombreRechazaLongitudesYCaracteresInvalidos(String)[3]
+  APROBADA · nombreRechazaLongitudesYCaracteresInvalidos(String)[4]
+  APROBADA · nombreRechazaLongitudesYCaracteresInvalidos(String)[5]
+  APROBADA · fechaNulaQuedaACargoDelCampoObligatorioDeFaces
+  APROBADA · fechaRechazaAniosFueraDelRango(int)[1]
+  APROBADA · fechaRechazaAniosFueraDelRango(int)[2]
+  APROBADA · fechaRechazaAniosFueraDelRango(int)[3]
+  APROBADA · contrasenaRechazaLongitudesYCaracteresInvalidos(String)[1]
+  APROBADA · contrasenaRechazaLongitudesYCaracteresInvalidos(String)[2]
+  APROBADA · contrasenaRechazaLongitudesYCaracteresInvalidos(String)[3]
+  APROBADA · contrasenaRechazaLongitudesYCaracteresInvalidos(String)[4]
+  APROBADA · contrasenaAceptaLosLimitesAlfanumericos(String)[1]
+  APROBADA · contrasenaAceptaLosLimitesAlfanumericos(String)[2]
+  APROBADA · fechaAdmiteElDiaBisiestoYLosAniosExtremos
