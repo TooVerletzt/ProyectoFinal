@@ -3,6 +3,7 @@ package modelo;
 import java.sql.Date;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
+import java.sql.PreparedStatement;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -190,7 +191,6 @@ public final class AccesoDatos {
         s.append("Class = DataAccess \n");
         s.append("    static sUrl  = " + sUrl + "\n");
         s.append("    static sUsr = " + sUsr + "\n");
-        s.append("    static sPwd  = " + sPwd + "\n");
         s.append("    oConexion = " + oConexion + "\n");
         return s.toString();
     }
@@ -216,4 +216,31 @@ public final class AccesoDatos {
         }
         return CadenaEntrada;
     }
+
+    @FunctionalInterface
+    public interface LectorResultado<T> {
+        T leer(ResultSet resultado) throws SQLException;
+    }
+
+    /**
+     * Ejecuta una consulta parametrizada y transforma sus resultados.
+     */
+    public synchronized <T> T consultarPreparado(
+            String sql,
+            LectorResultado<T> lector,
+            Object... parametros) throws SQLException {
+
+        try (PreparedStatement consulta =
+                     oConexion.prepareStatement(sql)) {
+
+            for (int i = 0; i < parametros.length; i++) {
+                consulta.setObject(i + 1, parametros[i]);
+            }
+
+            try (ResultSet resultado = consulta.executeQuery()) {
+                return lector.leer(resultado);
+            }
+        }
+    }
+
 }
