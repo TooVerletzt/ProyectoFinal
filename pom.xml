@@ -17,6 +17,15 @@
         Modernizacion de una aplicacion JSF desarrollada en 2012.
     </description>
 
+    <developers>
+        <developer>
+            <name>Abraham Castro Flores</name>
+            <roles>
+                <role>Responsable de la modernización</role>
+            </roles>
+        </developer>
+    </developers>
+
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

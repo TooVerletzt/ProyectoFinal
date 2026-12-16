@@ -10,6 +10,21 @@ La versión académica 1.0.0 se publica en `main`. [Auditoría final](docs/AUDIT
 
 La aplicación se despliega como un WAR en GlassFish. Facelets presenta las vistas, los beans CDI gestionan el estado y los permisos, y JDBC accede a PostgreSQL mediante sentencias parametrizadas. [Arquitectura y modelo de datos](docs/ARQUITECTURA.md)
 
+## Información académica y autoría
+
+| Dato | Información |
+|---|---|
+| Proyecto | Modernización de SOFT W-LEARN |
+| Estudiante y responsable de la modernización | Abraham Castro Flores |
+| Universidad | Universidad Veracruzana |
+| Facultad | Facultad de Negocios y Tecnologías |
+| Carrera | Ingeniería de Software |
+| Experiencia educativa | Desarrollo de Sistemas Web |
+| Docente | Oscar Pulido Prieto |
+| Fecha de entrega | 16/12/2026 |
+
+Los créditos y las fuentes del proyecto original de 2012 se conservan en la rama `legacy/2012`. [Inventario del proyecto original](docs/diagnostico/INVENTARIO_TECNICO.md)
+
 ## Tecnologías y requisitos
 
 | Componente | Versión o requisito |
@@ -144,7 +159,7 @@ Estas cuentas pertenecen al formulario **Login** de SOFT W-LEARN y solo deben us
 | Administrador de la aplicación | `admin` | `123456` |
 | Cliente | `opp026` | `123456` |
 
-La cuenta de la consola de GlassFish utiliza la contraseña que se definió al crear el dominio. La aplicación conserva las contraseñas en texto sin hash adaptativo. La migración de ese almacenamiento queda pendiente antes de un uso fuera del entorno de demostración. [Carga de demostración](database/llenado.sql) · [Decisiones de migración](docs/MIGRACION.md)
+La cuenta de la consola de GlassFish utiliza la contraseña que se definió al crear el dominio. GlassFish usa una credencial JDBC independiente de la del PostgreSQL heredado. La aplicación conserva las contraseñas de usuario sin hashes adaptativos y su migración queda pendiente. [Carga de demostración](database/llenado.sql) · [Estado de seguridad](docs/MIGRACION.md#limitación-pendiente)
 
 ## Pruebas
 
