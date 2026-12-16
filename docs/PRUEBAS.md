@@ -1,5 +1,7 @@
 # Pruebas de SOFT W-LEARN
 
+Abraham Castro Flores es el responsable de la modernización validada por estas pruebas. [Información académica y autoría](../README.md#información-académica-y-autoría)
+
 Las suites ejecutables usan JUnit Jupiter 5.11.4, Surefire y Failsafe 3.5.2. JaCoCo 0.8.12 mide el código de producción. [Configuración de Maven](../pom.xml)
 
 ## Ejecutar las suites

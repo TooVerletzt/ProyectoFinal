@@ -27,4 +27,6 @@ La aplicación original de 2012 usaba Java EE 6, JSF, Ant y NetBeans. Se conserv
 
 ## Limitación pendiente
 
+El PostgreSQL heredado rechazó la contraseña JDBC histórica tras la rotación. GlassFish usa una credencial independiente. El WAR heredado conserva su configuración original y requiere actualizar su conexión únicamente si se vuelve a ejecutar. [Verificación de la rotación](AUDITORIA_FINAL.md#documentación-seguridad-y-pendientes)
+
 El esquema conserva contraseñas en texto sin hashes adaptativos. La parametrización separa los datos del SQL. El almacenamiento requiere una migración independiente a hashes adaptativos con sal antes de usar el sistema fuera de una demostración local. [Revisión SQL](evidencias/pruebas/REVISION-SQL.md)

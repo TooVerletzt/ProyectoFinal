@@ -1,5 +1,7 @@
 # Matriz de entregables de SOFT W-LEARN
 
+Abraham Castro Flores es el responsable de la modernización presentada en estos entregables. [Información académica y autoría](../README.md#información-académica-y-autoría)
+
 Los criterios originales provienen de *Proyecto 2*, Lenguajes Web, Instituto Tecnológico de Orizaba, semestre agosto–diciembre de 2012 (`Proy U2.pdf`). La matriz identifica los archivos disponibles y la verificación de los flujos, sin asignar una calificación. [Resumen del enunciado original](diagnostico/INVENTARIO_TECNICO.md#2-arquitectura-y-alcance)
 
 ## Requisitos del docente
@@ -33,4 +35,4 @@ Los criterios originales provienen de *Proyecto 2*, Lenguajes Web, Instituto Tec
 | Historial versionado de las ocho fases y preparación de 1.0.0 | Verificado | [Historial de versiones](../CHANGELOG.md) · [Ramas y etiquetas publicadas](AUDITORIA_FINAL.md#control-de-versiones) |
 | Presentación y revisión integradora final | Portada académica completa y verificada en PowerPoint y PDF. Entregables listos para la revisión académica. | [PowerPoint](presentacion/Presentacion_Final.pptx) · [PDF](presentacion/Presentacion_Final.pdf) · [Guía](presentacion/GUIA_EXPOSICION.md) · [Auditoría final](AUDITORIA_FINAL.md) |
 
-La limitación vigente es el almacenamiento de contraseñas sin hashes adaptativos. [Detalle técnico](MIGRACION.md#limitación-pendiente)
+La rotación de la credencial JDBC heredada está verificada. Sigue pendiente migrar el almacenamiento de contraseñas de usuarios a hashes adaptativos. [Estado de seguridad](AUDITORIA_FINAL.md#documentación-seguridad-y-pendientes)
