@@ -30,7 +30,7 @@ Los criterios originales provienen de *Proyecto 2*, Lenguajes Web, Instituto Tec
 | Filtros y paginación | Verificado | [Repositorio](../src/main/java/modelo/CatalogoRepositorio.java) · [27 pruebas funcionales](evidencias/extension-funcional/RESULTADOS.md) |
 | Pruebas, cobertura y regresión | Verificado | [Guía reproducible](PRUEBAS.md) · [28 casos de regresión de migración](evidencias/glassfish/regresion/RESULTADOS.md) · [55 unitarias, 34 de integración, 13 web y cobertura](evidencias/pruebas/regresion-sql/RESULTADOS.md) |
 | Instalación, historial, arquitectura y documentación de entrega | Entregado | [README](../README.md) · [Changelog](../CHANGELOG.md) · [Arquitectura](ARQUITECTURA.md) · [Migración](MIGRACION.md) |
-| Historial versionado hasta la fase de pruebas | Disponible | [Historial de versiones hasta `v0.6.0-pruebas`](../CHANGELOG.md#v060-pruebas--15-de-diciembre-de-2026) |
-| Presentación y revisión integradora final | Pendiente de las siguientes fases | [Plan de migración](diagnostico/PLAN_MIGRACION.md) |
+| Historial versionado de las ocho fases y preparación de 1.0.0 | Verificado | [Historial de versiones](../CHANGELOG.md) · [Ramas y etiquetas publicadas](AUDITORIA_FINAL.md#control-de-versiones) |
+| Presentación y revisión integradora final | Archivos disponibles, con datos académicos pendientes en las portadas | [PowerPoint](presentacion/Presentacion_Final.pptx) · [PDF](presentacion/Presentacion_Final.pdf) · [Guía](presentacion/GUIA_EXPOSICION.md) · [Auditoría final](AUDITORIA_FINAL.md) |
 
 La limitación vigente es el almacenamiento de contraseñas sin hashes adaptativos. [Detalle técnico](MIGRACION.md#limitación-pendiente)

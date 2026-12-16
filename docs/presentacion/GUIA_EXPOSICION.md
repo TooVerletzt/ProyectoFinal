@@ -58,7 +58,7 @@ Lee los cuatro porcentajes con su denominador. Son **346 de 515 líneas (67,18 %
 
 ## 14. Control de versiones y entregables
 
-Explica cómo las etiquetas `v0.1.0-diagnostico` a `v0.7.0-documentacion` relacionan el código y la evidencia de cada fase. El changelog llega hasta la fase de pruebas y la etiqueta `v0.7.0-documentacion` identifica el hito documental que contiene esta rama de presentación. Usa la matriz para ubicar rutas concretas en respuesta a preguntas del docente. [Changelog](../../CHANGELOG.md) · [Matriz de entregables](../ENTREGABLES.md)
+La diapositiva presenta los hitos hasta documentación. El historial de `develop` incluye también `v0.8.0-presentacion`, y el POM fija la versión 1.0.0 en preparación. Usa la matriz para ubicar el código y las evidencias de cada fase. [Changelog](../../CHANGELOG.md) · [Matriz de entregables](../ENTREGABLES.md) · [Auditoría final](../AUDITORIA_FINAL.md#control-de-versiones)
 
 ## 15. Conclusiones y mejoras futuras
 
