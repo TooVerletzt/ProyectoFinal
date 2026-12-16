@@ -1,6 +1,21 @@
 # Historial de cambios
 
-Los identificadores de versión corresponden a etiquetas Git del proyecto. Maven conserva la versión interna `0.3.0-SNAPSHOT` y genera `proyecto-final.war`. [POM](pom.xml)
+Maven usa la versión `1.0.0` y genera `proyecto-final.war`. El historial conserva las etiquetas publicadas de las ocho fases. [POM](pom.xml)
+
+## 1.0.0 · Preparación de la entrega académica
+
+- Fijó la versión de Maven en `1.0.0` y verificó la compilación, el despliegue y la suite completa en Java 17.
+- Contrastó los entregables, los datos originales y las etiquetas publicadas. La publicación de 1.0.0 queda pendiente de completar los datos de las portadas académicas. [Auditoría final](docs/AUDITORIA_FINAL.md)
+
+## v0.8.0-presentacion · 15 de diciembre de 2026
+
+- Incorporó la presentación de 15 diapositivas en PowerPoint y PDF con capturas y resultados de las fases verificadas.
+- Añadió una guía de exposición y preguntas para la defensa técnica. [Presentación PDF](docs/presentacion/Presentacion_Final.pdf) · [Guía](docs/presentacion/GUIA_EXPOSICION.md)
+
+## v0.7.0-documentacion · 15 de diciembre de 2026
+
+- Documentó la instalación desde cero, la arquitectura, las decisiones de migración y la reproducción de las pruebas.
+- Relacionó los requisitos académicos con el repositorio y las evidencias. [README](README.md) · [Matriz de entregables](docs/ENTREGABLES.md)
 
 ## v0.6.0-pruebas · 15 de diciembre de 2026
 

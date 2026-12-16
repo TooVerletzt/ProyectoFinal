@@ -2,6 +2,8 @@
 
 Aplicación web de catálogo de software desarrollada en 2012 con JSF y modernizada a Java 17 y Jakarta EE 10. Conserva las plantillas Facelets, las imágenes de los productos y el control de acceso por rol.
 
+La versión académica 1.0.0 se prepara en `develop`. [Auditoría final](docs/AUDITORIA_FINAL.md)
+
 - **Visitante:** consulta el catálogo activo y filtra por nombre o clave, marca y categoría. Puede limpiar los filtros y paginar de 5, 10 o 20 artículos.
 - **Cliente:** inicia y cierra sesión y consulta el catálogo con sus controles de selección. El registro de una cuenta de cliente está disponible en la ruta directa `faces/registrarCliente.xhtml`.
 - **Administrador:** da de alta, modifica y aplica bajas lógicas de artículos. Una baja retira el artículo del catálogo y conserva su fila en PostgreSQL.
@@ -33,7 +35,7 @@ GlassFish 7.1.1 admite Java 17 y proporciona las APIs de Jakarta EE 10 que usa e
 Ajusta `JAVA_HOME` al JDK 17 instalado. Usa el ZIP de **Eclipse GlassFish 7.1.1 Jakarta EE Platform** y ajusta su ruta si lo descargaste en otro directorio. [Descargas de GlassFish 7](https://glassfish.org/download_gf7.html)
 
 ```bash
-git clone https://github.com/TooVerletzt/ProyectoFinal.git
+git clone --branch develop https://github.com/TooVerletzt/ProyectoFinal.git
 cd ProyectoFinal
 
 export JAVA_HOME=/ruta/al/jdk-17
@@ -151,7 +153,7 @@ mvn clean test
 ./scripts/pruebas-integracion.sh
 ```
 
-El primer comando ejecuta Surefire. El script prepara PostgreSQL 16 temporal, ejecuta `mvn -Pintegracion clean verify` y elimina su contenedor. El informe JaCoCo queda en `target/site/jacoco/index.html`. La última ejecución completa registró **55 unitarias y 34 de integración aprobadas**. [Procedimiento y evidencias](docs/PRUEBAS.md)
+El primer comando ejecuta Surefire. El script prepara PostgreSQL 16 temporal, ejecuta `mvn -Pintegracion clean verify` y elimina su contenedor. El informe JaCoCo queda en `target/site/jacoco/index.html`. La auditoría de 1.0.0 registró **55 unitarias y 34 de integración aprobadas**. [Procedimiento y evidencias](docs/PRUEBAS.md) · [Resultados de 1.0.0](docs/AUDITORIA_FINAL.md#pruebas-y-cobertura)
 
 ## Errores comunes
 
