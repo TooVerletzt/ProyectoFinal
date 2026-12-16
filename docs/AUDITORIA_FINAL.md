@@ -1,12 +1,12 @@
 # Auditoría final de SOFT W-LEARN 1.0.0
 
-**15 de diciembre de 2026 · `develop` · commit base `51a744b`**
+**Validación técnica del 15 de diciembre de 2026 · `develop` · commit base `51a744b`**
 
-**Veredicto: NO LISTO PARA ENTREGA ACADÉMICA.** Los requisitos técnicos auditados cuentan con evidencia y las validaciones actuales aprobaron. Falta completar las portadas de la presentación y del diagnóstico con los datos académicos de esta entrega.
+**Veredicto: LISTO PARA ENTREGA ACADÉMICA.** Las portadas del diagnóstico y de la presentación quedaron completas para la entrega del 16/12/2026. La validación técnica previa sigue respaldada por sus evidencias. La entrega se limita al uso académico y de demostración local.
 
 ## Control de versiones
 
-`git merge-base --is-ancestor` confirmó que las ocho ramas y sus etiquetas son alcanzables desde `develop`. `git ls-remote` confirmó que los ocho objetos de etiqueta y sus commits de destino coinciden con los de GitHub. `origin/develop` apunta al commit base auditado. El POM fija la versión 1.0.0 en el árbol de trabajo y su publicación sigue pendiente. [Historial](../CHANGELOG.md)
+`git merge-base --is-ancestor` confirmó que las ocho ramas y sus etiquetas son alcanzables desde `develop`. `git ls-remote` confirmó que los ocho objetos de etiqueta y sus commits de destino coinciden con los de GitHub. El commit `51a744b` identifica la base de la validación técnica. El POM fija la versión 1.0.0 y su publicación sigue pendiente. [Historial](../CHANGELOG.md)
 
 | Rama integrada | Etiqueta publicada | Commit etiquetado |
 |---|---|---|
@@ -42,13 +42,13 @@ Se contrastaron los 14 criterios de la matriz con el enunciado original de 2012,
 
 | Entregable de modernización | Resultado | Evidencia |
 |---|---|---|
-| Diagnóstico, plan y línea base | Disponibles. El diagnóstico PDF abre y tiene nueve páginas. Faltan datos de portada. | [Informe PDF](diagnostico/Informe_Diagnostico_Migracion.pdf) · [Plan](diagnostico/PLAN_MIGRACION.md) · [Línea base](evidencias/legacy/RESULTADOS.md) |
+| Diagnóstico, plan y línea base | Disponibles. El diagnóstico PDF abre, tiene nueve páginas y lleva la portada académica completa. | [Informe PDF](diagnostico/Informe_Diagnostico_Migracion.pdf) · [Plan](diagnostico/PLAN_MIGRACION.md) · [Línea base](evidencias/legacy/RESULTADOS.md) |
 | Java 17, Jakarta EE 10, PostgreSQL 16 y GlassFish 7.1.1 | WAR 1.0.0 compilado con Java 17 y desplegado en GlassFish 7.1.1. | [POM](../pom.xml) · [Validación en GlassFish](#validación-en-glassfish) |
 | Filtros y paginación | Filtros combinados verificados en el despliegue actual. La integración y la evidencia de la extensión acreditan las transiciones de página. | [Prueba de catálogo](../src/test/java/modelo/CatalogoRepositorioIT.java) · [Extensión](evidencias/extension-funcional/RESULTADOS.md) |
 | Pruebas, cobertura y regresión | Suites reproducidas y cobertura contrastada con la regresión SQL. | [Pruebas y cobertura](#pruebas-y-cobertura) · [Regresión SQL](evidencias/pruebas/regresion-sql/RESULTADOS.md) |
 | Instalación, historial y arquitectura | Documentación revisada y referencias de la entrega actualizadas. La instalación selecciona `develop` porque GitHub mantiene `main` como rama predeterminada. | [README](../README.md) · [Historial](../CHANGELOG.md) · [Arquitectura](ARQUITECTURA.md) |
 | Historial versionado | Ocho fases integradas y etiquetas publicadas. | [Control de versiones](#control-de-versiones) |
-| Presentación y revisión final | PowerPoint, PDF, guía y preguntas disponibles. Portadas académicas pendientes. | [PowerPoint](presentacion/Presentacion_Final.pptx) · [PDF](presentacion/Presentacion_Final.pdf) · [Guía](presentacion/GUIA_EXPOSICION.md) · [Preguntas](presentacion/PREGUNTAS_Y_RESPUESTAS.md) |
+| Presentación y revisión final | PowerPoint y PDF con la portada académica completa. Guía y preguntas disponibles. | [PowerPoint](presentacion/Presentacion_Final.pptx) · [PDF](presentacion/Presentacion_Final.pdf) · [Guía](presentacion/GUIA_EXPOSICION.md) · [Preguntas](presentacion/PREGUNTAS_Y_RESPUESTAS.md) |
 
 ## Pruebas y cobertura
 
@@ -94,9 +94,9 @@ Las consultas PostgreSQL se ejecutaron en transacciones de solo lectura antes de
 
 ## Documentación, seguridad y pendientes
 
-- La presentación tiene 15 diapositivas en 16:9 y cinco capturas. El PPTX abrió en LibreOffice y su PDF regenerado coincide en número de páginas, tamaño y texto con el PDF versionado. Se verificaron los destinos y anclas de los enlaces Markdown locales y las seis URL oficiales respondieron HTTP 200.
-- Para completar la entrega, incorpora institución, asignatura, integrantes, docente y fecha de exposición confirmados en la portada de la presentación, y exporta el PDF correspondiente. Completa también los campos de autoría, asignatura y docente del diagnóstico. [Presentación PDF](presentacion/Presentacion_Final.pdf) · [Diagnóstico PDF](diagnostico/Informe_Diagnostico_Migracion.pdf)
-- PostgreSQL conserva las contraseñas de la aplicación sin hashes adaptativos. Las cuentas del README y de la carga inicial son para demostración. Se verificó que las contraseñas locales de PostgreSQL y del rol de aplicación carecen de coincidencias literales en los archivos versionados revisados. La rama `legacy/2012` conserva credenciales JDBC históricas incrustadas en `proyectoUII/src/java/modelo/AccesoDatos.java`, distintas de las contraseñas actuales de la configuración local. El alcance de la validación es académico y de demostración local. [Decisiones de migración](MIGRACION.md#limitación-pendiente)
+- Se completaron los ocho datos académicos de las tres portadas. El PowerPoint abrió en LibreOffice y el PDF regenerado conserva 15 diapositivas en 16:9 y las cinco capturas. Se revisaron visualmente las portadas sin cortes ni campos pendientes. El texto y la representación de las páginas 2 a 9 del diagnóstico y 2 a 15 de la presentación coinciden con los PDF anteriores. [Presentación PDF](presentacion/Presentacion_Final.pdf) · [Diagnóstico PDF](diagnostico/Informe_Diagnostico_Migracion.pdf)
+- La misma credencial JDBC está incrustada en `proyectoUII/src/java/modelo/AccesoDatos.java` y `script/creacion.sql` de `legacy/2012`. Una consulta de solo lectura confirmó que sigue vigente en el PostgreSQL heredado, cuyo puerto no está publicado en el host. La credencial es distinta de las de la instalación modernizada y no coincidió con sus verificadores de PostgreSQL. **Debe rotarse en el entorno heredado si sigue en uso, o revocarse si deja de utilizarse.** [Guía de GitHub sobre credenciales expuestas](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository#about-removing-sensitive-data-from-a-repository)
+- Las dos cuentas de demostración de la carga histórica siguen activas en ambas bases locales. Se deben deshabilitar o cambiar sus credenciales antes de usar cualquiera de los entornos fuera de una demostración aislada. El almacenamiento de contraseñas de la aplicación sin hashes adaptativos sigue pendiente. [Decisiones de migración](MIGRACION.md#limitación-pendiente)
 - El repositorio conserva dos respaldos de Visual Paradigm (`.vpp~3` y `.vpp~4`) prescindibles para el paquete académico. El archivo activo y las imágenes exportadas acreditan el diseño. `target/` y `.env` están excluidos de Git.
 
-Los cambios de preparación se limitan al POM, README, changelog, matriz de entregables, guía de exposición y esta auditoría. El código, las pruebas y los archivos de evidencia conservan su contenido.
+En la revisión documental de las portadas se conservaron el código, las pruebas, las evidencias, los datos y el historial. Las pruebas técnicas se acreditan con la ejecución anterior.

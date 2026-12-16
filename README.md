@@ -2,7 +2,7 @@
 
 Aplicación web de catálogo de software desarrollada en 2012 con JSF y modernizada a Java 17 y Jakarta EE 10. Conserva las plantillas Facelets, las imágenes de los productos y el control de acceso por rol.
 
-La versión académica 1.0.0 se prepara en `develop`. [Auditoría final](docs/AUDITORIA_FINAL.md)
+La versión académica 1.0.0 se publica en `main`. [Auditoría final](docs/AUDITORIA_FINAL.md)
 
 - **Visitante:** consulta el catálogo activo y filtra por nombre o clave, marca y categoría. Puede limpiar los filtros y paginar de 5, 10 o 20 artículos.
 - **Cliente:** inicia y cierra sesión y consulta el catálogo con sus controles de selección. El registro de una cuenta de cliente está disponible en la ruta directa `faces/registrarCliente.xhtml`.
@@ -35,7 +35,7 @@ GlassFish 7.1.1 admite Java 17 y proporciona las APIs de Jakarta EE 10 que usa e
 Ajusta `JAVA_HOME` al JDK 17 instalado. Usa el ZIP de **Eclipse GlassFish 7.1.1 Jakarta EE Platform** y ajusta su ruta si lo descargaste en otro directorio. [Descargas de GlassFish 7](https://glassfish.org/download_gf7.html)
 
 ```bash
-git clone --branch develop https://github.com/TooVerletzt/ProyectoFinal.git
+git clone --branch main https://github.com/TooVerletzt/ProyectoFinal.git
 cd ProyectoFinal
 
 export JAVA_HOME=/ruta/al/jdk-17

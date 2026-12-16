@@ -5,7 +5,7 @@ Maven usa la versión `1.0.0` y genera `proyecto-final.war`. El historial conser
 ## 1.0.0 · Preparación de la entrega académica
 
 - Fijó la versión de Maven en `1.0.0` y verificó la compilación, el despliegue y la suite completa en Java 17.
-- Contrastó los entregables, los datos originales y las etiquetas publicadas. La publicación de 1.0.0 queda pendiente de completar los datos de las portadas académicas. [Auditoría final](docs/AUDITORIA_FINAL.md)
+- Contrastó los entregables, los datos originales y las etiquetas publicadas. Completó las portadas académicas del diagnóstico y de la presentación. [Auditoría final](docs/AUDITORIA_FINAL.md)
 
 ## v0.8.0-presentacion · 15 de diciembre de 2026
 

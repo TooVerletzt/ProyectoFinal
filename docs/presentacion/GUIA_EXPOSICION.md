@@ -1,6 +1,6 @@
 # Guía de exposición de SOFT W-LEARN
 
-Completa los campos editables de la portada en PowerPoint con los datos académicos confirmados. La presentación está pensada para unos 12 minutos, con cerca de un minuto para cada resultado técnico importante. Mantén abiertas las evidencias de pruebas y arquitectura para la ronda de preguntas. [PowerPoint](Presentacion_Final.pptx) · [PDF](Presentacion_Final.pdf)
+La presentación está pensada para unos 12 minutos, con cerca de un minuto para cada resultado técnico importante. Mantén abiertas las evidencias de pruebas y arquitectura para la ronda de preguntas. [PowerPoint](Presentacion_Final.pptx) · [PDF](Presentacion_Final.pdf)
 
 ## 1. Portada
 

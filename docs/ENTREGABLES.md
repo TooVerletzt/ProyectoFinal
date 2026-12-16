@@ -25,12 +25,12 @@ Los criterios originales provienen de *Proyecto 2*, Lenguajes Web, Instituto Tec
 
 | Requisito | Estado | Archivo y evidencia |
 |---|---|---|
-| Diagnóstico, plan y línea base | Entregado | [Informe PDF](diagnostico/Informe_Diagnostico_Migracion.pdf) · [Plan](diagnostico/PLAN_MIGRACION.md) · [Ejecución heredada](evidencias/legacy/RESULTADOS.md) |
+| Diagnóstico, plan y línea base | Entregado y verificado. Informe PDF de nueve páginas con portada académica completa. | [Informe PDF](diagnostico/Informe_Diagnostico_Migracion.pdf) · [Plan](diagnostico/PLAN_MIGRACION.md) · [Ejecución heredada](evidencias/legacy/RESULTADOS.md) |
 | Java 17, Jakarta EE 10, PostgreSQL 16 y despliegue en GlassFish 7.1.1 | Verificado | [POM](../pom.xml) · [Despliegue](evidencias/pruebas/regresion-sql/despliegue.txt) · [Decisiones técnicas](MIGRACION.md) |
 | Filtros y paginación | Verificado | [Repositorio](../src/main/java/modelo/CatalogoRepositorio.java) · [27 pruebas funcionales](evidencias/extension-funcional/RESULTADOS.md) |
 | Pruebas, cobertura y regresión | Verificado | [Guía reproducible](PRUEBAS.md) · [28 casos de regresión de migración](evidencias/glassfish/regresion/RESULTADOS.md) · [55 unitarias, 34 de integración, 13 web y cobertura](evidencias/pruebas/regresion-sql/RESULTADOS.md) |
 | Instalación, historial, arquitectura y documentación de entrega | Entregado | [README](../README.md) · [Changelog](../CHANGELOG.md) · [Arquitectura](ARQUITECTURA.md) · [Migración](MIGRACION.md) |
 | Historial versionado de las ocho fases y preparación de 1.0.0 | Verificado | [Historial de versiones](../CHANGELOG.md) · [Ramas y etiquetas publicadas](AUDITORIA_FINAL.md#control-de-versiones) |
-| Presentación y revisión integradora final | Archivos disponibles, con datos académicos pendientes en las portadas | [PowerPoint](presentacion/Presentacion_Final.pptx) · [PDF](presentacion/Presentacion_Final.pdf) · [Guía](presentacion/GUIA_EXPOSICION.md) · [Auditoría final](AUDITORIA_FINAL.md) |
+| Presentación y revisión integradora final | Portada académica completa y verificada en PowerPoint y PDF. Entregables listos para la revisión académica. | [PowerPoint](presentacion/Presentacion_Final.pptx) · [PDF](presentacion/Presentacion_Final.pdf) · [Guía](presentacion/GUIA_EXPOSICION.md) · [Auditoría final](AUDITORIA_FINAL.md) |
 
 La limitación vigente es el almacenamiento de contraseñas sin hashes adaptativos. [Detalle técnico](MIGRACION.md#limitación-pendiente)
