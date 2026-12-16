@@ -1,0 +1,8 @@
+Primera comprobación en GlassFish
+
+El formulario rechazó el número celular vacío. Se corrigió el patrón de validación para aceptar un campo vacío o diez dígitos.
+Las capturas de la primera pasada muestran ese rechazo. Las pruebas de registro y de sus permisos se repitieron después de recompilar y desplegar.
+En la primera comprobación del alta de artículo, Playwright agotó la espera de un clic. La fila apareció activa y la operación se comprobó de nuevo.
+
+Resultados pendientes de la verificación final
+Todos los casos web aprobaron en la verificación final.

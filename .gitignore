@@ -1,0 +1,12 @@
+target/
+build/
+dist/
+nbproject/private/
+.idea/
+.vscode/
+*.class
+*.war
+*.log
+.env
+.env.local
+.DS_Store

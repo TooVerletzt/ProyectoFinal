@@ -1,0 +1,22 @@
+Resultado de asadmin version en el puerto 4848
+Version = Eclipse GlassFish 7.1.1 (commit: 8e05816bdc1d25b10d4274e0beea417d4ad412cc)
+Command version executed successfully.
+
+Resultado de asadmin list-applications --long en el puerto 4848
+NAME           TYPE   STATUS
+proyectofinal  <web>  enabled
+Command list-applications executed successfully.
+
+Contexto de la aplicación /ProyectoFinal
+Consulta inicial de la aplicación HTTP 200.
+Consulta inicial de la consola HTTP 202. La navegación en Chrome confirmó HTTP 200 del panel.
+
+WAR local target/proyecto-final.war
+SHA-256 ef7144b186e3d0f785227d442b4ec552fb868aa321c7897c1cb38547d1d3523e
+Comparación con el despliegue
+- 353 archivos del WAR contrastados con el despliegue expandido, excluyendo META-INF. Sin diferencias.
+- 337 archivos de src/main/webapp contrastados con el WAR. Sin diferencias.
+
+Consola gráfica
+Ruta de Applications http://localhost:4848/common/applications/applications.jsf
+Fila observada proyectofinal 100 web Launch | Redeploy | Reload

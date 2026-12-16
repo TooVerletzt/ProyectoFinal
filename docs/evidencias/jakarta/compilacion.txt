@@ -1,0 +1,42 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------------< [0;36mmx.edu.proyectofinal:proyecto-final[0;1m >-----------------[m
+[[1;34mINFO[m] [1mBuilding SOFT W-LEARN 0.3.0-SNAPSHOT[m
+[[1;34mINFO[m] [1m--------------------------------[ war ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-clean-plugin:2.5:clean[m [1m(default-clean)[m @ [36mproyecto-final[0;1m ---[m
+[[1;34mINFO[m] Deleting /home/abrahamcastro/ProyectoFinal/target
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:2.6:resources[m [1m(default-resources)[m @ [36mproyecto-final[0;1m ---[m
+[[1;34mINFO[m] Using 'UTF-8' encoding to copy filtered resources.
+[[1;34mINFO[m] Copying 0 resource
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:compile[m [1m(default-compile)[m @ [36mproyecto-final[0;1m ---[m
+[[1;34mINFO[m] Recompiling the module because of [1mchanged source code[m.
+[[1;34mINFO[m] Compiling 14 source files with javac [debug release 17] to target/classes
+[[1;34mINFO[m] /home/abrahamcastro/ProyectoFinal/src/main/java/modelo/AccesoDatos.java: /home/abrahamcastro/ProyectoFinal/src/main/java/modelo/AccesoDatos.java uses or overrides a deprecated API.
+[[1;34mINFO[m] /home/abrahamcastro/ProyectoFinal/src/main/java/modelo/AccesoDatos.java: Recompile with -Xlint:deprecation for details.
+[[1;34mINFO[m] /home/abrahamcastro/ProyectoFinal/src/main/java/modelo/AccesoDatos.java: Some input files use unchecked or unsafe operations.
+[[1;34mINFO[m] /home/abrahamcastro/ProyectoFinal/src/main/java/modelo/AccesoDatos.java: Recompile with -Xlint:unchecked for details.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:2.6:testResources[m [1m(default-testResources)[m @ [36mproyecto-final[0;1m ---[m
+[[1;34mINFO[m] Using 'UTF-8' encoding to copy filtered resources.
+[[1;34mINFO[m] skip non existing resourceDirectory /home/abrahamcastro/ProyectoFinal/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mproyecto-final[0;1m ---[m
+[[1;34mINFO[m] Recompiling the module because of [1mchanged dependency[m.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:2.12.4:test[m [1m(default-test)[m @ [36mproyecto-final[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-war-plugin:3.4.0:war[m [1m(default-war)[m @ [36mproyecto-final[0;1m ---[m
+[[1;34mINFO[m] Packaging webapp
+[[1;34mINFO[m] Assembling webapp [proyecto-final] in [/home/abrahamcastro/ProyectoFinal/target/proyecto-final]
+[[1;34mINFO[m] Processing war project
+[[1;34mINFO[m] Copying webapp resources [/home/abrahamcastro/ProyectoFinal/src/main/webapp]
+[[1;34mINFO[m] Building war: /home/abrahamcastro/ProyectoFinal/target/proyecto-final.war
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  1.989 s
+[[1;34mINFO[m] Finished at: 2026-12-14T02:14:49-06:00
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m

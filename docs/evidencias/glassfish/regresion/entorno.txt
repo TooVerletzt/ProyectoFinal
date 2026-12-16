@@ -1,0 +1,54 @@
+SOFT W-LEARN / ProyectoFinal
+Rama 004-glassfish
+Commit base 2861e8e6f6b9f02bf96be6a51b157c30ac315f23
+El despliegue incluye las correcciones presentes en el árbol de trabajo.
+Sistema Ubuntu 24.04.4 LTS. Zona de captura America/Mexico_City.
+Reproducción inicial 2026-12-14 03:01:50 CST a 2026-12-14 03:02:02 CST.
+Regresión en navegador 2026-12-14 03:06:30 CST a 2026-12-14 03:07:29 CST.
+Verificación adicional de publicación hasta 2026-12-14 03:08:49 CST.
+Java Amazon Corretto 17.0.16.8.1. Clase Java 17 confirmada en el WAR final.
+Maven Apache Maven 3.8.7.
+GlassFish 7.1.1. Dominio y aplicación proyectofinal. Contexto /ProyectoFinal.
+Zona de la JVM observada al reproducir el defecto America/Mexico_City.
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1). Zona de la sesión psql Etc/UTC. pg_isready confirmó conexiones.
+Playwright 1.65.1 con Chrome 146.0.7680.153 headless, viewport de 1920 × 1080.
+Aplicación http://localhost:8082/ProyectoFinal/
+Consola http://localhost:4848/
+
+Compilaciones mvn clean package con Java 17
+fecha · 2026-12-14T03:03:16-06:00 · BUILD SUCCESS
+fondo · 2026-12-14T03:03:41-06:00 · BUILD SUCCESS
+final · 2026-12-14T03:04:19-06:00 · BUILD SUCCESS
+verificacion · 2026-12-14T03:09:01-06:00 · BUILD SUCCESS
+
+Despliegue
+ba00ddb3f76145ee400d73c67bae91de92d22cc1191f01f69cfd49f456bba304  target/proyecto-final.war
+Application deployed with name proyectofinal.
+Command deploy executed successfully.
+NAME           TYPE   STATUS   
+proyectofinal  <web>  enabled  
+Command list-applications executed successfully.
+Aplicación HTTP 200
+La comprobación final con asadmin list-applications --long volvió a mostrar proyectofinal <web> enabled.
+Archivos del WAR de la comprobación final comparados con el despliegue expandido, salvo META-INF: 355. Sin diferencias de contenido.
+SHA-256 del WAR de la verificación final 5a41e808880b6dcd68c6d699ebf1a3249e94b2e00383d402d473a05a35499e11.
+
+SHA-256 de las imágenes originales, idénticas en Git, en el WAR y en el despliegue
+SW00001.jpg 9eda34d4d1cfeba591de9f85eb9d8a28e5388b026ecdb77cf8d528d493164c82
+SW00002.jpg 9d2b23ca9ba306b77825d1dc62148bbbd3b6b64e5031e9ce0d6c21b5088269e1
+SW00003.jpg 853eb455dfd82af2a45f996e7fc4a79a76b02cecbdd6c00fac5bbc29270b2f09
+SW00004.jpg 2fd445f4e81d28856efe479c8d72c20320062ff2f17f5a3a11ac28ce88b2684f
+
+Comparación visual de la portada
+Comparación RGB de las dos capturas reales de 1920 × 1270, misma resolución. Cero píxeles diferentes.
+El WAR heredado proyectoUII.war contiene images/bg.jpg. No contiene main.jpg.
+SHA-256 del WAR heredado 0af2acd101746aca1f88b4bc9d1759cf1d3063987c32a16548b72f48e31cc010.
+
+Registro GlassFish durante la ejecución principal
+Ninguna búsqueda sin clave registrada y ningún marcador de nivel SEVERE en el intervalo revisado.
+
+Pruebas complementarias del código compilado mediante Java 17
+RG-10 APROBADA. Siete nombres inválidos o ausentes, un JPG existente y un JPG inexistente.
+RG-11 APROBADA. Publicación, existencias y rango del año en America/Mexico_City.
+RG-10 APROBADA. Siete nombres inválidos o ausentes, un JPG existente y un JPG inexistente.
+RG-11 APROBADA. Publicación, existencias y rango del año en Etc/UTC.

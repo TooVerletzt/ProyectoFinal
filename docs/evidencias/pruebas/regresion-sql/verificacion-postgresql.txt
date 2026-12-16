@@ -1,0 +1,54 @@
+Integración ejecutada en un PostgreSQL 16 temporal. Las consultas de verificación del navegador se ejecutaron sobre la base asociada al despliegue.
+El registro y las operaciones de artículos se ejecutaron desde la interfaz. La limpieza usó únicamente las claves y marcadores de las filas creadas en esta prueba. Nunca se consultó la columna de contraseñas.
+
+Comparación de las 12 columnas de los cuatro productos originales mediante SHA-256.
+Clave | bajalogica antes | bajalogica después | SHA-256 antes | SHA-256 después
+SW00001 | 0 | 0 | 6451ad60a8e9ef5a21fea173f1f00f99f0e5a97a8a7be34359c4d00cbcac8561 | 6451ad60a8e9ef5a21fea173f1f00f99f0e5a97a8a7be34359c4d00cbcac8561
+SW00002 | 0 | 0 | 9afd192f24c264de1dd13e5364945180ef144a7d12fb2d127c23f573d22d80c8 | 9afd192f24c264de1dd13e5364945180ef144a7d12fb2d127c23f573d22d80c8
+SW00003 | 0 | 0 | 8156b334a0cbd3e9d3f8dc1e2a326f6cc470d0873f93c2e4e97c3b1dd05c9892 | 8156b334a0cbd3e9d3f8dc1e2a326f6cc470d0873f93c2e4e97c3b1dd05c9892
+SW00004 | 0 | 0 | 4f08b7a4d4b9fbb197b1e7759b10a6caf1d9372d3ad493bf0c59fd12842366ae | 4f08b7a4d4b9fbb197b1e7759b10a6caf1d9372d3ad493bf0c59fd12842366ae
+
+Disponibilidad de la cuenta temporal
+{"clientes": 0, "perfil": null, "usuarios": 0}
+
+Disponibilidad de QAS0001
+[]
+
+Después de confirmación desigual
+{"clientes": 0, "perfil": null, "usuarios": 0}
+
+Después del alta web
+{"clientes": 1, "perfil": {"apellido": "O'Connor", "celular": "", "clave": "qasqltcuoei", "correo": "qasqltcuoei@example.test", "fijo": "0000000000", "materno": "D’Ávila", "nombre": "María José", "tipo": 1}, "usuarios": 1}
+
+Perfil previo al reintento de registro
+{"clientes": 1, "perfil": {"apellido": "O'Connor", "celular": "", "clave": "qasqltcuoei", "correo": "qasqltcuoei@example.test", "fijo": "0000000000", "materno": "D’Ávila", "nombre": "María José", "tipo": 1}, "usuarios": 1}
+
+Después del registro duplicado
+{"clientes": 1, "perfil": {"apellido": "O'Connor", "celular": "", "clave": "qasqltcuoei", "correo": "qasqltcuoei@example.test", "fijo": "0000000000", "materno": "D’Ávila", "nombre": "María José", "tipo": 1}, "usuarios": 1}
+
+Disponibilidad inmediata del temporal
+[]
+
+Después del alta del temporal
+[{"bajalogica": 0, "clave": "QAS0001", "descripcion": "Guía \"rápida\"; temporal tcuoei", "existencia": 8, "fechasalida": "2026-12-01", "imagen": "QAS0001", "marca": "QA SQL Temporal", "nombre": "Suite d'Ávila 50%_Pro", "precio": 319.5, "requisitoshw": "4 GB RAM", "requisitossw": "Complemento O'Connor", "tipo": "Prueba"}]
+
+Temporal antes de edición
+[{"bajalogica": 0, "clave": "QAS0001", "descripcion": "Guía \"rápida\"; temporal tcuoei", "existencia": 8, "fechasalida": "2026-12-01", "imagen": "QAS0001", "marca": "QA SQL Temporal", "nombre": "Suite d'Ávila 50%_Pro", "precio": 319.5, "requisitoshw": "4 GB RAM", "requisitossw": "Complemento O'Connor", "tipo": "Prueba"}]
+
+Después de edición del temporal
+[{"bajalogica": 0, "clave": "QAS0001", "descripcion": "Guía \"rápida\"; temporal tcuoei", "existencia": 8, "fechasalida": "2026-12-31", "imagen": "QAS0001", "marca": "QA SQL Temporal", "nombre": "Suite O'Connor actualizada", "precio": 319.5, "requisitoshw": "4 GB RAM", "requisitossw": "Complemento O'Connor", "tipo": "Prueba"}]
+
+Después de baja lógica del temporal
+[{"bajalogica": 1, "clave": "QAS0001", "descripcion": "Guía \"rápida\"; temporal tcuoei", "existencia": 8, "fechasalida": "2026-12-31", "imagen": "QAS0001", "marca": "QA SQL Temporal", "nombre": "Suite O'Connor actualizada", "precio": 319.5, "requisitoshw": "4 GB RAM", "requisitossw": "Complemento O'Connor", "tipo": "Prueba"}]
+
+Temporal antes de retirar la fixture
+[{"bajalogica": 1, "clave": "QAS0001", "descripcion": "Guía \"rápida\"; temporal tcuoei", "existencia": 8, "fechasalida": "2026-12-31", "imagen": "QAS0001", "marca": "QA SQL Temporal", "nombre": "Suite O'Connor actualizada", "precio": 319.5, "requisitoshw": "4 GB RAM", "requisitossw": "Complemento O'Connor", "tipo": "Prueba"}]
+
+Cuenta antes de retirar la fixture
+{"clientes": 1, "perfil": {"apellido": "O'Connor", "celular": "", "clave": "qasqltcuoei", "correo": "qasqltcuoei@example.test", "fijo": "0000000000", "materno": "D’Ávila", "nombre": "María José", "tipo": 1}, "usuarios": 1}
+
+Artículo temporal al cierre
+[]
+
+Cuenta temporal al cierre
+{"clientes": 0, "perfil": null, "usuarios": 0}
